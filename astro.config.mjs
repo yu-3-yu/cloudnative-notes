@@ -1,15 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
-import mermaid from 'astro-mermaid';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://yu-3-yu.github.io',
   base: '/cloudnative-notes',
   integrations: [
-    // Starlight より前に置く（Mermaid のコードブロックを先に処理させるため）
-    mermaid({ theme: 'default', autoTheme: true }),
     starlight({
       title: 'クラウドネイティブ ノート',
       description: 'クラウドネイティブの最先端動向とアーキテクチャパターン早見表',
@@ -38,7 +35,6 @@ export default defineConfig({
             { label: '配信・運用', slug: 'operations' },
           ],
         },
-        { label: '図の比較（試作）', slug: 'diagram-compare' },
       ],
     }),
   ],

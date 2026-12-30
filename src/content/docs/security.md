@@ -10,25 +10,7 @@ title: "セキュリティパターン"
 
 ## 全体像: 守る層
 
-```mermaid
-flowchart TB
-  subgraph BUILD["ビルド・供給"]
-    SRC[ソース] --> CI[CI] --> SIGN[署名・SBOM・来歴] --> REG[レジストリ]
-  end
-  subgraph ADMIT["デプロイ時"]
-    REG --> ADM[Admission / ポリシー検証]
-  end
-  subgraph RUN["実行時"]
-    ADM --> WL[ワークロード]
-    WL --- ID[ワークロード ID / mTLS]
-    WL --- RT[ランタイム検知]
-    WL --- NP[ネットワークポリシー]
-  end
-  subgraph DATA["データ・鍵"]
-    WL --> SEC[シークレット管理]
-    WL --> ENC[暗号化 / 機密コンピューティング]
-  end
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-layers.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-layers.svg" alt="セキュリティの守る層" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-layers-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-layers-dark.svg" alt="セキュリティの守る層" /></a></figure>
 
 ## 早見表
 
@@ -53,35 +35,14 @@ flowchart TB
 
 署名や SBOM は**作るだけでは効果がありません**。デプロイ時に検証して、通らなければ拒否するところまでが一組です。
 
-```mermaid
-sequenceDiagram
-  participant CI as CI
-  participant R as レジストリ
-  participant API as Kubernetes API
-  participant P as Admission<br/>(Kyverno / OPA)
-  CI->>R: イメージ + 署名 + SBOM
-  CI->>API: デプロイ要求
-  API->>P: 検証依頼
-  P->>R: 署名・来歴を確認
-  alt 検証OK
-    P-->>API: 許可
-  else 未署名・改ざん
-    P-->>API: 拒否
-  end
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-supplychain.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-supplychain.svg" alt="供給網の検証を Admission で強制する流れ" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-supplychain-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-supplychain-dark.svg" alt="供給網の検証を Admission で強制する流れ" /></a></figure>
 
 - **使う**: 規制業界、外部イメージを取り込む組織。
 - **注意**: 例外（緊急対応）の手順と監査記録を先に決める。
 
 ### 2. ワークロード ID とゼロトラスト
 
-```mermaid
-flowchart LR
-  A[サービス A<br/>SPIFFE ID] -- mTLS --> B[サービス B<br/>SPIFFE ID]
-  SP[SPIRE<br/>ID 発行] -. SVID 発行 .-> A
-  SP -. SVID 発行 .-> B
-  POL[認可ポリシー] -.-> B
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-spiffe.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-spiffe.svg" alt="ワークロード ID とゼロトラスト" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-spiffe-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-spiffe-dark.svg" alt="ワークロード ID とゼロトラスト" /></a></figure>
 
 - **使う**: ネットワーク境界が意味を失うマルチクラスタ・マルチクラウド。
 - **避ける**: サービス数が少なく、NetworkPolicy で足りる段階。
@@ -101,14 +62,7 @@ flowchart LR
 
 エージェントはファイル・ネットワーク・認証情報に触れるため、**最小権限と隔離**が前提になります。CNCF では 2026-11 に OpenShell（実行時の統制）と Agent Substrate（ゼロトラスト実行基盤）が新規 Sandbox になりました <span class="badge badge-1">一次</span>。成熟前の領域なので、仕様の変化を前提に採用します。
 
-```mermaid
-flowchart LR
-  AG[AI エージェント] --> GW[ポリシー / 認可ゲート]
-  GW --> T1[ツール A]
-  GW --> T2[ツール B]
-  GW -. 全操作 .-> AUD[(監査ログ)]
-  AG -. 隔離 .-> SBX[サンドボックス]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-agent.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-agent.svg" alt="AI エージェントのセキュリティ" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-agent-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-agent-dark.svg" alt="AI エージェントのセキュリティ" /></a></figure>
 
 ## 導入順の目安
 

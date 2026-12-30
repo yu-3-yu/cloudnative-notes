@@ -12,35 +12,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 
 ## 全体構成
 
-```mermaid
-flowchart TB
-  subgraph APP["アプリ / エージェント"]
-    AGT[エージェント]
-    RAG[RAG アプリ]
-  end
-  subgraph SERVE["推論"]
-    GW[推論ゲートウェイ<br/>Gateway API]
-    KS[KServe]
-    LD[llm-d<br/>分散推論]
-    ENG["推論エンジン<br/>(vLLM など)"]
-  end
-  subgraph TRAIN["学習・バッチ"]
-    KF[Kubeflow]
-    VOL[Volcano / Kueue]
-    RAY[KubeRay]
-  end
-  subgraph INFRA["アクセラレータ"]
-    DRA[DRA]
-    HAMI[HAMi]
-    GPU[(GPU / NPU)]
-  end
-  AGT --> GW --> KS --> LD --> ENG
-  RAG --> GW
-  KF --> VOL --> DRA
-  RAY --> DRA
-  ENG --> DRA --> GPU
-  HAMI -.共有.-> GPU
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ai-overview.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-overview.svg" alt="AI 基盤の全体構成" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ai-overview-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-overview-dark.svg" alt="AI 基盤の全体構成" /></a></figure>
 
 ## 早見表
 
@@ -62,15 +34,7 @@ flowchart TB
 
 ### 1. 推論ゲートウェイ + モデルサービング
 
-```mermaid
-flowchart LR
-  C[クライアント] --> G[Gateway API<br/>認証・レート制限]
-  G --> R{モデル別ルーティング}
-  R --> M1[KServe: モデル A]
-  R --> M2[KServe: モデル B]
-  M1 --> GPU1[(GPU プール)]
-  M2 --> GPU2[(GPU プール)]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ai-gateway.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-gateway.svg" alt="推論ゲートウェイとモデルサービング" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ai-gateway-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-gateway-dark.svg" alt="推論ゲートウェイとモデルサービング" /></a></figure>
 
 - **使う**: 複数チームが共通基盤でモデルを提供する。
 - **避ける**: 単一モデルを 1 チームが使うだけ。
@@ -78,27 +42,14 @@ flowchart LR
 
 ### 2. バッチ学習のキューイング
 
-```mermaid
-flowchart LR
-  U[データサイエンティスト] --> Q[[キュー: クォータ・優先度]]
-  Q --> SCH[ギャング・スケジューラ]
-  SCH --> J1[分散学習ジョブ<br/>全ワーカー同時起動]
-  J1 --> GPU[(GPU)]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ai-batch.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-batch.svg" alt="バッチ学習のキューイング" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ai-batch-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-batch-dark.svg" alt="バッチ学習のキューイング" /></a></figure>
 
 - **使う**: GPU を複数チームで共有し、公平性と利用率を両立。
 - **注意**: 部分起動によるデッドロック（一部ワーカーだけ確保して待つ）を避ける。
 
 ### 3. AI エージェントのプラットフォーム
 
-```mermaid
-flowchart LR
-  AG[エージェント] --> GW[ツールゲートウェイ<br/>認証・認可・監査]
-  GW --> T[社内 API / ツール]
-  AG --> SBX[隔離実行環境]
-  AG --> LLM[推論基盤]
-  GW -. OTel .-> OBS[(可観測性)]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ai-agent.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-agent.svg" alt="AI エージェントのプラットフォーム" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ai-agent-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ai-agent-dark.svg" alt="AI エージェントのプラットフォーム" /></a></figure>
 
 - ツール接続の標準仕様 **MCP は 2025-12-09 に Agentic AI Foundation（Linux Foundation 傘下）へ寄贈**された <span class="badge badge-1">一次</span>（CNCF ではない）。仕様の変化は速いので、**認可と監査を先に設計**し、仕様変更に追従できる層分けにする。
 

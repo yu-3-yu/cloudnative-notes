@@ -28,26 +28,7 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 ## 全体像
 
-```mermaid
-flowchart TB
-  subgraph DX["開発者体験"]
-    IDP["Platform Engineering / IDP<br/>(Backstage)"]
-    GITOPS["GitOps<br/>(Argo / Flux)"]
-  end
-  subgraph CORE["実行基盤"]
-    K8S["Kubernetes"]
-    NET["Gateway API / Cilium<br/>Istio ambient"]
-    AI["AI 基盤<br/>(DRA / Kubeflow / KServe / llm-d)"]
-    VM["VM・エッジ<br/>(KubeVirt / KubeEdge)"]
-  end
-  subgraph GOV["横断"]
-    OBS["OpenTelemetry"]
-    SEC["セキュリティ<br/>(Kyverno / Falco / SPIFFE)"]
-    DATA["データ<br/>(CloudNativePG / Strimzi / Rook)"]
-  end
-  DX --> CORE
-  GOV -.-> CORE
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/overview.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/overview.svg" alt="クラウドネイティブの全体像" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/overview-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/overview-dark.svg" alt="クラウドネイティブの全体像" /></a></figure>
 
 詳細は各ページにあります。[CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)・[セキュリティ](/cloudnative-notes/security/)・[データ基盤](/cloudnative-notes/data/)・[AI 基盤](/cloudnative-notes/ai/)・[配信・運用](/cloudnative-notes/operations/)・[アーキテクチャパターン早見表](/cloudnative-notes/patterns/)。
 

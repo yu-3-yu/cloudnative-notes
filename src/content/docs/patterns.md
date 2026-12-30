@@ -10,22 +10,7 @@ title: "アーキテクチャパターン早見表"
 
 ## 選定フロー
 
-```mermaid
-flowchart TD
-  S([新規 / 既存の課題]) --> Q1{チームは少数<br/>要件は未確定?}
-  Q1 -- はい --> MM[モジュラーモノリス]
-  Q1 -- いいえ --> Q2{チーム別に独立して<br/>デプロイ/スケールしたい?}
-  Q2 -- はい --> MS[マイクロサービス]
-  Q2 -- いいえ --> MM
-  MS --> Q3{処理は即時応答が必須?}
-  Q3 -- いいえ --> Q
-  Q3 -- はい --> SYNC[同期 API + Circuit Breaker]
-  Q[キューイング / イベント駆動] --> Q4{読み書きの負荷や<br/>モデルが大きく異なる?}
-  Q4 -- はい --> CQRS[CQRS]
-  Q4 -- いいえ --> Q5{サービス跨ぎの<br/>整合が必要?}
-  Q5 -- はい --> SAGA[Saga + Outbox]
-  Q5 -- いいえ --> END([現状維持])
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/decision-flow.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/decision-flow.svg" alt="アーキテクチャ選定フロー" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/decision-flow-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/decision-flow-dark.svg" alt="アーキテクチャ選定フロー" /></a></figure>
 
 ## 早見表
 
@@ -56,19 +41,7 @@ flowchart TD
 
 1つのデプロイ単位で、内部をモジュールに分ける構成です。
 
-```mermaid
-flowchart LR
-  C[クライアント] --> A
-  subgraph A["アプリケーション (1デプロイ)"]
-    direction TB
-    M1[注文モジュール]
-    M2[在庫モジュール]
-    M3[決済モジュール]
-    M1 --> M2
-    M1 --> M3
-  end
-  A --> DB[(DB)]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-monolith.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-monolith.svg" alt="モジュラーモノリス" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-monolith-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-monolith-dark.svg" alt="モジュラーモノリス" /></a></figure>
 
 - **使う**: 立ち上げ期、チーム10人未満、境界を探っている段階。
 - **避ける**: 部位ごとにスケールや可用性が大きく違う場合。
@@ -78,19 +51,7 @@ flowchart LR
 
 サービスごとに独立してデプロイし、データも分けます。
 
-```mermaid
-flowchart LR
-  C[クライアント] --> GW[API ゲートウェイ]
-  GW --> O[注文]
-  GW --> I[在庫]
-  GW --> P[決済]
-  O --> ODB[(注文DB)]
-  I --> IDB[(在庫DB)]
-  P --> PDB[(決済DB)]
-  O -. イベント .-> BUS{{メッセージ基盤}}
-  BUS -.-> I
-  BUS -.-> P
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/microservices.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/microservices.svg" alt="マイクロサービス構成" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/microservices-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/microservices-dark.svg" alt="マイクロサービス構成" /></a></figure>
 
 - **使う**: 複数チームが独立に動く、境界（ドメイン）が安定している。
 - **避ける**: 運用自動化（CI/CD・観測・IaC）が未整備のまま分割する。
@@ -98,13 +59,7 @@ flowchart LR
 
 ### キューイング（非同期メッセージ）
 
-```mermaid
-flowchart LR
-  P[Producer] --> Q[[キュー]]
-  Q --> W1[Worker 1]
-  Q --> W2[Worker 2]
-  Q -. 失敗 .-> DLQ[[デッドレターキュー]]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-queue.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-queue.svg" alt="キューイング" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-queue-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-queue-dark.svg" alt="キューイング" /></a></figure>
 
 - **使う**: ピーク平準化、重い処理のオフロード、再試行。
 - **避ける**: 呼び出し元が結果を即座に必要とする場合。
@@ -112,13 +67,7 @@ flowchart LR
 
 ### イベント駆動 (Pub/Sub)
 
-```mermaid
-flowchart LR
-  S[注文サービス] -- 注文確定 --> T{{トピック}}
-  T --> A[在庫]
-  T --> B[通知]
-  T --> C[分析]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-pubsub.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-pubsub.svg" alt="イベント駆動（Pub/Sub）" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-pubsub-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-pubsub-dark.svg" alt="イベント駆動（Pub/Sub）" /></a></figure>
 
 - **使う**: 1つの出来事に複数の後続処理が反応する。
 - **避ける**: 全体のフローを一箇所で把握したい小規模業務（オーケストレーションを検討）。
@@ -126,15 +75,7 @@ flowchart LR
 
 ### CQRS
 
-```mermaid
-flowchart LR
-  U[ユーザー] -- コマンド --> W[書き込みモデル]
-  W --> WDB[(書き込みDB)]
-  WDB -. イベント/CDC .-> PR[プロジェクション]
-  PR --> RDB[(読み取りDB)]
-  U -- クエリ --> R[読み取りモデル]
-  R --> RDB
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-cqrs.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-cqrs.svg" alt="CQRS" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-cqrs-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-cqrs-dark.svg" alt="CQRS" /></a></figure>
 
 - **使う**: 読み取りが桁違いに多い、読み取り用に非正規化したい、複雑な書き込みルール。
 - **避ける**: 単純な CRUD。**全体に適用せず、必要な境界づけられたコンテキストだけ**に使う。
@@ -144,13 +85,7 @@ flowchart LR
 
 状態そのものでなく、状態を変えた**イベントの列**を保存します。CQRS と組み合わせることが多いパターンです。
 
-```mermaid
-flowchart LR
-  CMD[コマンド] --> AGG[集約]
-  AGG --> ES[(イベントストア)]
-  ES --> REP[再生] --> STATE[現在の状態]
-  ES --> PROJ[プロジェクション]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-eventsourcing.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-eventsourcing.svg" alt="Event Sourcing" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-eventsourcing-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-eventsourcing-dark.svg" alt="Event Sourcing" /></a></figure>
 
 - **使う**: 監査・時点復元・分析が価値になる（金融の取引履歴など）。
 - **避ける**: 履歴に価値がない業務、イベントの形が頻繁に変わる領域。
@@ -159,43 +94,21 @@ flowchart LR
 
 分散トランザクションの代わりに、**ローカルトランザクションと補償処理**で整合を取ります。
 
-```mermaid
-sequenceDiagram
-  participant O as 注文
-  participant I as 在庫
-  participant P as 決済
-  O->>I: 在庫引当
-  I-->>O: 成功
-  O->>P: 決済
-  P-->>O: 失敗
-  O->>I: 補償: 引当取消
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-saga.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-saga.svg" alt="Saga（補償処理）" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-saga-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-saga-dark.svg" alt="Saga（補償処理）" /></a></figure>
 
 - **使う**: サービスを跨ぐ業務プロセス（受注→在庫→決済）。
 - **注意**: 各サービスは DB 更新とイベント発行を **Outbox** で一体化する（発行漏れ防止）。コレオグラフィ（イベントで連鎖）かオーケストレーション（調整役が指揮）かを選ぶ。
 
 ### ストラングラーフィグ（段階的移行）
 
-```mermaid
-flowchart LR
-  C[クライアント] --> F[ファサード / プロキシ]
-  F -- 移行済み --> N[新サービス]
-  F -- 未移行 --> L[レガシー]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-strangler.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-strangler.svg" alt="ストラングラーフィグ" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-strangler-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-strangler-dark.svg" alt="ストラングラーフィグ" /></a></figure>
 
 - **使う**: 稼働中のレガシーを止めずに置換する。
 - **注意**: 機能単位で切り出し、**データ移行と同期期間**の計画を最初に立てる。
 
 ### サーキットブレーカー / リトライ
 
-```mermaid
-stateDiagram-v2
-  [*] --> Closed
-  Closed --> Open: 失敗率がしきい値超え
-  Open --> HalfOpen: 待機時間経過
-  HalfOpen --> Closed: 試行成功
-  HalfOpen --> Open: 試行失敗
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/pat-breaker.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-breaker.svg" alt="サーキットブレーカーの状態遷移" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/pat-breaker-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/pat-breaker-dark.svg" alt="サーキットブレーカーの状態遷移" /></a></figure>
 
 - **使う**: 外部・他サービス呼び出しの障害を連鎖させない。
 - **注意**: リトライは**指数バックオフ + ジッタ**、上限回数、タイムアウトとセットで。

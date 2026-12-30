@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 340" role="img" aria-label="CQRS"><title>CQRS</title><style>
+svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.t{font-size:15px}.ts{font-size:12.5px}.tg{font-size:14px;font-weight:700}.lb{font-size:13px;font-weight:700}
+.n,.g,.k,.b,.q,.m,.x{stroke-width:1.6}.g{stroke-width:1.2}
+.a{stroke-width:1.8;fill:none}.ad{stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+
+.t{fill:#1f2430}.ts,.tg{fill:#5a6275}.lb{fill:#6b7388}
+.n{fill:#fff;stroke:#b8bfd0}.g{fill:#f3f5fb;stroke:#d5d9e6}
+.k{fill:#e4f4e8;stroke:#4a9a5e}.b{fill:#e3edff;stroke:#4f7be0}
+.q{fill:#fff4d6;stroke:#d0a21c}.m{fill:#f0e6ff;stroke:#8a5fd0}.x{fill:#f1f2f6;stroke:#a0a6b8}
+.a,.ad{stroke:#6b7388}.ah{fill:#6b7388}.ll{stroke:#c3c8d6;stroke-width:1.2;stroke-dasharray:4 4}
+.alt{fill:none;stroke:#b8bfd0;stroke-width:1.3}
+</style>
+<rect x="20" y="150" width="110" height="52" rx="10" class="x"/>
+<text x="75.0" y="181.0" class="t" text-anchor="middle">ユーザー</text>
+<path d="M130,176 L180,176 L180,86 L230,86" class="a"/>
+<polygon points="230,86 221.0,91.0 221.0,81.0" class="ah"/>
+<text x="172" y="135.0" class="lb" text-anchor="end">コマンド</text>
+<rect x="230" y="60" width="150" height="52" rx="10" class="b"/>
+<text x="305.0" y="91.0" class="t" text-anchor="middle">書き込みモデル</text>
+<path d="M380,86 L440,86" class="a"/>
+<polygon points="440,86 431.0,91.0 431.0,81.0" class="ah"/>
+<path d="M440,59 v54 a65.0,9 0 0 0 130,0 v-54 a65.0,9 0 0 0 -130,0 a65.0,9 0 0 0 130,0" class="n"/>
+<text x="505.0" y="95.0" class="t" text-anchor="middle">書き込み DB</text>
+<path d="M570,86 L700,86" class="ad"/>
+<polygon points="700,86 691.0,91.0 691.0,81.0" class="ah"/>
+<text x="635" y="79.0" class="lb" text-anchor="middle">イベント / CDC</text>
+<rect x="700" y="60" width="150" height="52" rx="10" class="m"/>
+<text x="775.0" y="91.0" class="t" text-anchor="middle">プロジェクション</text>
+<path d="M850,86 L910,86" class="a"/>
+<polygon points="910,86 901.0,91.0 901.0,81.0" class="ah"/>
+<path d="M910,59 v54 a65.0,9 0 0 0 130,0 v-54 a65.0,9 0 0 0 -130,0 a65.0,9 0 0 0 130,0" class="n"/>
+<text x="975.0" y="95.0" class="t" text-anchor="middle">読み取り DB</text>
+<path d="M130,176 L180,176 L180,266 L230,266" class="a"/>
+<polygon points="230,266 221.0,270.9 221.0,261.1" class="ah"/>
+<text x="172" y="237.0" class="lb" text-anchor="end">クエリ</text>
+<rect x="230" y="240" width="150" height="52" rx="10" class="b"/>
+<text x="305.0" y="271.0" class="t" text-anchor="middle">読み取りモデル</text>
+<path d="M380,266 L975,266 L975,122" class="a"/>
+<polygon points="975,122 980.0,131.0 970.0,131.0" class="ah"/>
+</svg>

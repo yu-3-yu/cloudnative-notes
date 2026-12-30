@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" role="img" aria-label="データの置き場の判断フロー"><title>データの置き場の判断フロー</title><style>
+svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.t{font-size:15px}.ts{font-size:12.5px}.tg{font-size:14px;font-weight:700}.lb{font-size:13px;font-weight:700}
+.n,.g,.k,.b,.q,.m,.x{stroke-width:1.6}.g{stroke-width:1.2}
+.a{stroke-width:1.8;fill:none}.ad{stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+
+.t{fill:#e8eaf2}.ts,.tg{fill:#a4abbf}.lb{fill:#9aa2b8}
+.n{fill:#262b3a;stroke:#4b536b}.g{fill:#1d2130;stroke:#383e54}
+.k{fill:#1f3a2a;stroke:#5fb878}.b{fill:#1f2f55;stroke:#6f95ee}
+.q{fill:#4a3e17;stroke:#e0b73a}.m{fill:#33274f;stroke:#a984e6}.x{fill:#2a2e3d;stroke:#6b738c}
+.a,.ad{stroke:#9aa2b8}.ah{fill:#9aa2b8}.ll{stroke:#4b536b;stroke-width:1.2;stroke-dasharray:4 4}
+.alt{fill:none;stroke:#4b536b;stroke-width:1.3}
+</style>
+<rect x="20" y="40" width="130" height="44" rx="22.0" class="x"/>
+<text x="85.0" y="67.0" class="t" text-anchor="middle">データの置き場</text>
+<path d="M150,62 L170,62" class="a"/>
+<polygon points="170,62 161.0,67.0 161.0,57.0" class="ah"/>
+<polygon points="290,16 410,62 290,108 170,62" class="q"/>
+<text x="290" y="57.5" class="t" text-anchor="middle">マネージドサービスで</text>
+<text x="290" y="76.5" class="t" text-anchor="middle">要件を満たせる?</text>
+<path d="M410,62 L480,62" class="a"/>
+<polygon points="480,62 471.0,67.0 471.0,57.0" class="ah"/>
+<text x="445" y="57.0" class="lb" text-anchor="middle">はい</text>
+<rect x="480" y="36" width="230" height="52" rx="10" class="k"/>
+<text x="595.0" y="67.0" class="t" text-anchor="middle">マネージド DB を使う</text>
+<path d="M290,108 L290,168" class="a"/>
+<polygon points="290,168 285.1,159.0 294.9,159.0" class="ah"/>
+<text x="315" y="147.0" class="lb" text-anchor="start">いいえ</text>
+<polygon points="290,168 420,214 290,260 160,214" class="q"/>
+<text x="290" y="209.5" class="t" text-anchor="middle">オンプレ・主権・可搬性が</text>
+<text x="290" y="228.5" class="t" text-anchor="middle">必須?</text>
+<path d="M420,214 L480,214" class="a"/>
+<polygon points="480,214 471.0,218.9 471.0,209.1" class="ah"/>
+<text x="450" y="209.0" class="lb" text-anchor="middle">はい</text>
+<rect x="480" y="188" width="250" height="52" rx="10" class="b"/>
+<text x="605.0" y="219.0" class="t" text-anchor="middle">Operator で K8s 上に載せる</text>
+<path d="M290,260 L290,330" class="a"/>
+<polygon points="290,330 285.1,321.0 294.9,321.0" class="ah"/>
+<text x="315" y="305.0" class="lb" text-anchor="start">いいえ</text>
+<rect x="185" y="330" width="210" height="52" rx="10" class="k"/>
+<text x="290.0" y="361.0" class="t" text-anchor="middle">マネージド DB を使う</text>
+<path d="M605,240 L605,300" class="a"/>
+<polygon points="605,300 600.0,291.0 610.0,291.0" class="ah"/>
+<polygon points="605,300 705,350 605,400 505,350" class="q"/>
+<text x="605" y="355.0" class="t" text-anchor="middle">データ種別は?</text>
+<path d="M705,350 L740,350 L740,298 L780,298" class="a"/>
+<polygon points="780,298 771.0,302.9 771.0,293.1" class="ah"/>
+<rect x="780" y="270" width="270" height="56" rx="10" class="m"/>
+<text x="915.0" y="293.5" class="t" text-anchor="middle">リレーショナル</text>
+<text x="915.0" y="315.5" class="ts" text-anchor="middle">CloudNativePG / Vitess</text>
+<path d="M705,350 L740,350 L740,364 L780,364" class="a"/>
+<polygon points="780,364 771.0,368.9 771.0,359.1" class="ah"/>
+<rect x="780" y="336" width="270" height="56" rx="10" class="m"/>
+<text x="915.0" y="359.5" class="t" text-anchor="middle">KV・分散ストア</text>
+<text x="915.0" y="381.5" class="ts" text-anchor="middle">TiKV</text>
+<path d="M705,350 L740,350 L740,430 L780,430" class="a"/>
+<polygon points="780,430 771.0,434.9 771.0,425.1" class="ah"/>
+<rect x="780" y="402" width="270" height="56" rx="10" class="m"/>
+<text x="915.0" y="425.5" class="t" text-anchor="middle">ストリーム</text>
+<text x="915.0" y="447.5" class="ts" text-anchor="middle">Strimzi / NATS</text>
+<path d="M705,350 L740,350 L740,496 L780,496" class="a"/>
+<polygon points="780,496 771.0,500.9 771.0,491.1" class="ah"/>
+<rect x="780" y="468" width="270" height="56" rx="10" class="m"/>
+<text x="915.0" y="491.5" class="t" text-anchor="middle">ブロック・ファイル</text>
+<text x="915.0" y="513.5" class="ts" text-anchor="middle">Rook / Longhorn</text>
+</svg>

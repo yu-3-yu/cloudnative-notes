@@ -10,19 +10,7 @@ Kubernetes 上でデータを扱うときのパターンです。成熟度は [C
 
 ## 判断フロー
 
-```mermaid
-flowchart TD
-  S([データの置き場]) --> Q1{マネージドサービスで<br/>要件を満たせる?}
-  Q1 -- はい --> MG[マネージド DB を使う]
-  Q1 -- いいえ --> Q2{オンプレ / 主権 / 可搬性が必須?}
-  Q2 -- はい --> OP[Operator で K8s 上に載せる]
-  Q2 -- いいえ --> MG
-  OP --> Q3{データ種別}
-  Q3 -- リレーショナル --> PG[CloudNativePG / Vitess]
-  Q3 -- KV・分散 --> KV[TiKV]
-  Q3 -- ストリーム --> ST[Strimzi / NATS]
-  Q3 -- ブロック・ファイル --> SG[Rook / Longhorn]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/data-decision.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-decision.svg" alt="データの置き場の判断フロー" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/data-decision-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-decision-dark.svg" alt="データの置き場の判断フロー" /></a></figure>
 
 ## 早見表
 
@@ -43,14 +31,7 @@ flowchart TD
 
 ### 1. DB Operator で運用を宣言的にする
 
-```mermaid
-flowchart LR
-  U[利用者] -- Cluster CR --> OP[Operator<br/>CloudNativePG 等]
-  OP --> P[(Primary)]
-  OP --> R1[(Replica)]
-  OP --> R2[(Replica)]
-  P -- 継続バックアップ --> OBJ[(オブジェクトストレージ)]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/data-operator.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-operator.svg" alt="DB Operator の構成" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/data-operator-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-operator-dark.svg" alt="DB Operator の構成" /></a></figure>
 
 - **使う**: Postgres を K8s 上で、フェイルオーバー・バックアップ込みで標準化したい。
 - **避ける**: DB 専任の運用者がいない、SLA をクラウド事業者に委ねたい。
@@ -58,14 +39,7 @@ flowchart LR
 
 ### 2. CDC + イベントストリーミング（Outbox と併用）
 
-```mermaid
-flowchart LR
-  APP[アプリ] --> DB[(DB)]
-  DB -- "変更ログ(CDC)" --> K[(Kafka<br/>Strimzi で運用)]
-  K --> C1[検索インデックス]
-  K --> C2[分析基盤]
-  K --> C3[他サービス]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/data-cdc.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-cdc.svg" alt="CDC とイベントストリーミング" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/data-cdc-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-cdc-dark.svg" alt="CDC とイベントストリーミング" /></a></figure>
 
 - **使う**: 同期の二重書き込みを避けて、複数の下流へ変更を配る。
 - **注意**: スキーマ互換性、重複配信（冪等な消費）、再生手順を決めておく。
@@ -83,18 +57,7 @@ flowchart LR
 
 特定の技術ではなく**責任分担の考え方**です。ドメインチームがデータを製品として提供し、共通基盤チームが標準（カタログ・品質・アクセス制御）を提供します。
 
-```mermaid
-flowchart LR
-  subgraph D1[ドメイン A]
-    A1[業務 DB] --> A2[データプロダクト]
-  end
-  subgraph D2[ドメイン B]
-    B1[業務 DB] --> B2[データプロダクト]
-  end
-  A2 --> CAT[カタログ・品質・アクセス制御]
-  B2 --> CAT
-  CAT --> USE[分析 / AI 利用者]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/data-mesh.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-mesh.svg" alt="データメッシュの構成" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/data-mesh-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/data-mesh-dark.svg" alt="データメッシュの構成" /></a></figure>
 
 - **使う**: データ利用者が多く、中央チームがボトルネックになっている大組織。
 - **避ける**: 小規模組織（ガバナンスの負担が先に来る）。

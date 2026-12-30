@@ -30,29 +30,14 @@ title: "配信・運用パターン"
 
 ### 1. GitOps とプログレッシブデリバリー
 
-```mermaid
-flowchart LR
-  DEV[開発者] -- PR --> GIT[(Git: 宣言的な状態)]
-  GIT --> CD[Argo / Flux]
-  CD -- 同期 --> CL[クラスタ]
-  CL -. ドリフト検知 .-> CD
-  CD --> CAN{カナリア 5% → 25% → 100%}
-  CAN -- メトリクス悪化 --> RB[自動ロールバック]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ops-gitops.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ops-gitops.svg" alt="GitOps とプログレッシブデリバリー" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ops-gitops-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ops-gitops-dark.svg" alt="GitOps とプログレッシブデリバリー" /></a></figure>
 
 - **使う**: 変更履歴と承認を Git に集約し、複数クラスタを同じ手順で運用。
 - **注意**: アプリ定義とクラスタ構成は分けて管理する（権限と変更頻度が違う）。シークレットは Git に平文で置かない。
 
 ### 2. プラットフォームエンジニアリング
 
-```mermaid
-flowchart LR
-  DEVS[開発チーム] --> PORTAL[ポータル / テンプレート<br/>Backstage]
-  PORTAL --> API[宣言的 API<br/>Crossplane]
-  API --> CLOUD[(クラウドリソース)]
-  PORTAL --> CD[GitOps]
-  PLAT[プラットフォームチーム] -. 標準・ガードレール .-> PORTAL
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ops-platform.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ops-platform.svg" alt="プラットフォームエンジニアリング" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ops-platform-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ops-platform-dark.svg" alt="プラットフォームエンジニアリング" /></a></figure>
 
 - **使う**: チームが増え、クラスタ運用の重複・不統一が問題になった時点。
 - **避ける**: チームが少ない段階（まずテンプレートと README で十分）。
@@ -61,14 +46,7 @@ flowchart LR
 
 ### 3. 信頼性の基本セット
 
-```mermaid
-flowchart TD
-  SLO[SLO を定義] --> OBS[OTel で計測]
-  OBS --> ALERT[SLO ベースのアラート]
-  ALERT --> RUN[ランブック / 自動復旧]
-  RUN --> CHAOS[カオス実験で検証]
-  CHAOS --> SLO
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/ops-reliability.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ops-reliability.svg" alt="信頼性の基本セット" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/ops-reliability-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/ops-reliability-dark.svg" alt="信頼性の基本セット" /></a></figure>
 
 - 先に **SLO** を決め、アラートは症状（利用者影響）ベースにする。原因ベースのアラートは際限なく増える。
 

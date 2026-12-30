@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="サーキットブレーカーの状態遷移"><title>サーキットブレーカーの状態遷移</title><style>
+svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.t{font-size:15px}.ts{font-size:12.5px}.tg{font-size:14px;font-weight:700}.lb{font-size:13px;font-weight:700}
+.n,.g,.k,.b,.q,.m,.x{stroke-width:1.6}.g{stroke-width:1.2}
+.a{stroke-width:1.8;fill:none}.ad{stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+
+.t{fill:#1f2430}.ts,.tg{fill:#5a6275}.lb{fill:#6b7388}
+.n{fill:#fff;stroke:#b8bfd0}.g{fill:#f3f5fb;stroke:#d5d9e6}
+.k{fill:#e4f4e8;stroke:#4a9a5e}.b{fill:#e3edff;stroke:#4f7be0}
+.q{fill:#fff4d6;stroke:#d0a21c}.m{fill:#f0e6ff;stroke:#8a5fd0}.x{fill:#f1f2f6;stroke:#a0a6b8}
+.a,.ad{stroke:#6b7388}.ah{fill:#6b7388}.ll{stroke:#c3c8d6;stroke-width:1.2;stroke-dasharray:4 4}
+.alt{fill:none;stroke:#b8bfd0;stroke-width:1.3}
+</style>
+<circle cx="28" cy="68" r="7" class="ah"/>
+<path d="M35,68 L60,68" class="a"/>
+<polygon points="60,68 51.0,73.0 51.0,63.0" class="ah"/>
+<rect x="60" y="40" width="150" height="56" rx="10" class="k"/>
+<text x="135.0" y="63.5" class="t" text-anchor="middle">Closed</text>
+<text x="135.0" y="85.5" class="ts" text-anchor="middle">通常（通す）</text>
+<rect x="550" y="40" width="150" height="56" rx="10" class="x"/>
+<text x="625.0" y="63.5" class="t" text-anchor="middle">Open</text>
+<text x="625.0" y="85.5" class="ts" text-anchor="middle">遮断</text>
+<rect x="305" y="230" width="150" height="56" rx="10" class="q"/>
+<text x="380.0" y="253.5" class="t" text-anchor="middle">Half-Open</text>
+<text x="380.0" y="275.5" class="ts" text-anchor="middle">試行</text>
+<path d="M210,68 L550,68" class="a"/>
+<polygon points="550,68 541.0,73.0 541.0,63.0" class="ah"/>
+<text x="380" y="63.0" class="lb" text-anchor="middle">失敗率がしきい値を超える</text>
+<path d="M650,96 L650,266 L455,266" class="a"/>
+<polygon points="455,266 464.0,261.1 464.0,270.9" class="ah"/>
+<text x="655" y="195.0" class="lb" text-anchor="start">待機時間が経過</text>
+<path d="M455,240 L575,240 L575,96" class="a"/>
+<polygon points="575,96 580.0,105.0 570.0,105.0" class="ah"/>
+<text x="568" y="195.0" class="lb" text-anchor="end">試行失敗</text>
+<path d="M305,258 L135,258 L135,96" class="a"/>
+<polygon points="135,96 139.9,105.0 130.1,105.0" class="ah"/>
+<text x="128" y="195.0" class="lb" text-anchor="end">試行成功</text>
+</svg>

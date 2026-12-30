@@ -10,8 +10,6 @@
   },
   "dependencies": {
     "@astrojs/starlight": "^0.43.4",
-    "astro": "^7.5.5",
-    "astro-mermaid": "^2.2.2",
-    "mermaid": "^12.4.1"
+    "astro": "^7.5.5"
   }
 }

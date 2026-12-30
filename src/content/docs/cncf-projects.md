@@ -12,10 +12,7 @@ title: "CNCF プロジェクト一覧"
 
 ## 成熟度の意味
 
-```mermaid
-flowchart LR
-  SB["Sandbox<br/>初期・実験的"] --> IN["Incubating<br/>採用が広がり本番利用あり"] --> GR["Graduated<br/>成熟・審査済み"]
-```
+<figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/cncf-maturity.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/cncf-maturity.svg" alt="CNCF の成熟度の段階" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/cncf-maturity-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/cncf-maturity-dark.svg" alt="CNCF の成熟度の段階" /></a></figure>
 
 ## 用途別
 

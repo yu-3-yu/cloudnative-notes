@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976.5 182" role="img" aria-label="Event Sourcing"><title>Event Sourcing</title><style>
+svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
+.t{font-size:15px}.ts{font-size:12.5px}.tg{font-size:14px;font-weight:700}.lb{font-size:13px;font-weight:700}
+.n,.g,.k,.b,.q,.m,.x{stroke-width:1.6}.g{stroke-width:1.2}
+.a{stroke-width:1.8;fill:none}.ad{stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+
+.t{fill:#e8eaf2}.ts,.tg{fill:#a4abbf}.lb{fill:#9aa2b8}
+.n{fill:#262b3a;stroke:#4b536b}.g{fill:#1d2130;stroke:#383e54}
+.k{fill:#1f3a2a;stroke:#5fb878}.b{fill:#1f2f55;stroke:#6f95ee}
+.q{fill:#4a3e17;stroke:#e0b73a}.m{fill:#33274f;stroke:#a984e6}.x{fill:#2a2e3d;stroke:#6b738c}
+.a,.ad{stroke:#9aa2b8}.ah{fill:#9aa2b8}.ll{stroke:#4b536b;stroke-width:1.2;stroke-dasharray:4 4}
+.alt{fill:none;stroke:#4b536b;stroke-width:1.3}
+</style>
+<rect x="24.0" y="64.0" width="120" height="54" rx="10" class="x"/>
+<text x="84.0" y="96.0" class="t" text-anchor="middle">コマンド</text>
+<rect x="208.0" y="64.0" width="120" height="54" rx="10" class="b"/>
+<text x="268.0" y="96.0" class="t" text-anchor="middle">集約</text>
+<path d="M392.0,68.0 v46 a74.25,9 0 0 0 148.5,0 v-46 a74.25,9 0 0 0 -148.5,0 a74.25,9 0 0 0 148.5,0" class="q"/>
+<text x="466.25" y="100.0" class="t" text-anchor="middle">イベントストア</text>
+<rect x="626.5" y="24.0" width="120" height="54" rx="10" class="n"/>
+<text x="686.5" y="56.0" class="t" text-anchor="middle">再生</text>
+<rect x="604.5" y="104.0" width="164.0" height="54" rx="10" class="m"/>
+<text x="686.5" y="136.0" class="t" text-anchor="middle">プロジェクション</text>
+<rect x="832.5" y="64.0" width="120" height="54" rx="10" class="k"/>
+<text x="892.5" y="96.0" class="t" text-anchor="middle">現在の状態</text>
+<path d="M144.0,91.0 L208.0,91.0" class="a"/>
+<polygon points="208.0,91.0 199.0,96.0 199.0,86.0" class="ah"/>
+<path d="M328.0,91.0 L392.0,91.0" class="a"/>
+<polygon points="392.0,91.0 383.0,96.0 383.0,86.0" class="ah"/>
+<path d="M540.5,91.0 L562.5,91.0 L562.5,51.0 L626.5,51.0" class="a"/>
+<polygon points="626.5,51.0 617.5,56.0 617.5,46.0" class="ah"/>
+<path d="M540.5,91.0 L562.5,91.0 L562.5,131.0 L604.5,131.0" class="a"/>
+<polygon points="604.5,131.0 595.5,135.9 595.5,126.0" class="ah"/>
+<path d="M746.5,51.0 L768.5,51.0 L768.5,91.0 L832.5,91.0" class="a"/>
+<polygon points="832.5,91.0 823.5,96.0 823.5,86.0" class="ah"/>
+</svg>

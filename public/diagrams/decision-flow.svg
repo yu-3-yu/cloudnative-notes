@@ -1,27 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 700" role="img" aria-label="アーキテクチャ選定フロー"><title>アーキテクチャ選定フロー</title><style>
 svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}
-.t{fill:#1f2430;font-size:15px}
-.ts{fill:#5a6275;font-size:12.5px}
-.tg{fill:#5a6275;font-size:14px;font-weight:700}
-.n{fill:#ffffff;stroke:#b8bfd0;stroke-width:1.5}
-.g{fill:#f3f5fb;stroke:#d5d9e6;stroke-width:1.2}
-.k{fill:#e4f4e8;stroke:#4a9a5e;stroke-width:1.6}
-.b{fill:#e3edff;stroke:#4f7be0;stroke-width:1.6}
-.q{fill:#fff4d6;stroke:#d0a21c;stroke-width:1.6}
-.m{fill:#f0e6ff;stroke:#8a5fd0;stroke-width:1.6}
-.x{fill:#f1f2f6;stroke:#a0a6b8;stroke-width:1.5}
-.a{stroke:#6b7388;stroke-width:1.8;fill:none}
-.ad{stroke:#6b7388;stroke-width:1.6;fill:none;stroke-dasharray:6 5}
-.ah{fill:#6b7388}
-.lb{fill:#6b7388;font-size:13px;font-weight:700}
-@media (prefers-color-scheme: dark){
-.t{fill:#e8eaf2}.ts{fill:#a4abbf}.tg{fill:#a4abbf}
-.n{fill:#262b3a;stroke:#4b536b}.g{fill:#1d2130;stroke:#383e54}
-.k{fill:#1f3a2a;stroke:#5fb878}.b{fill:#1f2f55;stroke:#6f95ee}
-.q{fill:#4a3e17;stroke:#e0b73a}.m{fill:#33274f;stroke:#a984e6}
-.x{fill:#2a2e3d;stroke:#6b738c}
-.a,.ad{stroke:#9aa2b8}.ah{fill:#9aa2b8}.lb{fill:#9aa2b8}
-}
+.t{font-size:15px}.ts{font-size:12.5px}.tg{font-size:14px;font-weight:700}.lb{font-size:13px;font-weight:700}
+.n,.g,.k,.b,.q,.m,.x{stroke-width:1.6}.g{stroke-width:1.2}
+.a{stroke-width:1.8;fill:none}.ad{stroke-width:1.6;fill:none;stroke-dasharray:6 5}
+
+.t{fill:#1f2430}.ts,.tg{fill:#5a6275}.lb{fill:#6b7388}
+.n{fill:#fff;stroke:#b8bfd0}.g{fill:#f3f5fb;stroke:#d5d9e6}
+.k{fill:#e4f4e8;stroke:#4a9a5e}.b{fill:#e3edff;stroke:#4f7be0}
+.q{fill:#fff4d6;stroke:#d0a21c}.m{fill:#f0e6ff;stroke:#8a5fd0}.x{fill:#f1f2f6;stroke:#a0a6b8}
+.a,.ad{stroke:#6b7388}.ah{fill:#6b7388}.ll{stroke:#c3c8d6;stroke-width:1.2;stroke-dasharray:4 4}
+.alt{fill:none;stroke:#b8bfd0;stroke-width:1.3}
 </style>
 <rect x="20" y="40" width="110" height="44" rx="22.0" class="x"/>
 <text x="75.0" y="67.0" class="t" text-anchor="middle">開始</text>
@@ -37,7 +25,7 @@ svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo
 <text x="535.0" y="67.0" class="t" text-anchor="middle">モジュラーモノリス</text>
 <path d="M260,106 L260,168" class="a"/>
 <polygon points="260,168 255.1,159.0 264.9,159.0" class="ah"/>
-<text x="285" y="145.0" class="lb" text-anchor="middle">いいえ</text>
+<text x="285" y="145.0" class="lb" text-anchor="start">いいえ</text>
 <polygon points="260,168 370,212 260,256 150,212" class="q"/>
 <text x="260" y="207.5" class="t" text-anchor="middle">チーム別に独立して</text>
 <text x="260" y="226.5" class="t" text-anchor="middle">デプロイしたい?</text>
@@ -48,7 +36,7 @@ svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo
 <text x="535.0" y="217.0" class="t" text-anchor="middle">マイクロサービス</text>
 <path d="M260,256 L260,318" class="a"/>
 <polygon points="260,318 255.1,309.0 264.9,309.0" class="ah"/>
-<text x="285" y="297.0" class="lb" text-anchor="middle">いいえ</text>
+<text x="285" y="297.0" class="lb" text-anchor="start">いいえ</text>
 <rect x="165" y="318" width="190" height="48" rx="10" class="k"/>
 <text x="260.0" y="347.0" class="t" text-anchor="middle">モジュラーモノリスのまま</text>
 <path d="M535,236 L535,300" class="a"/>
@@ -64,7 +52,7 @@ svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo
 <text x="835.0" y="358.5" class="t" text-anchor="middle">＋ サーキットブレーカー</text>
 <path d="M535,388 L535,450" class="a"/>
 <polygon points="535,450 530.0,441.0 540.0,441.0" class="ah"/>
-<text x="560" y="429.0" class="lb" text-anchor="middle">いいえ</text>
+<text x="560" y="429.0" class="lb" text-anchor="start">いいえ</text>
 <rect x="430" y="450" width="210" height="56" rx="10" class="b"/>
 <text x="535.0" y="473.5" class="t" text-anchor="middle">キューイング /</text>
 <text x="535.0" y="492.5" class="t" text-anchor="middle">イベント駆動</text>
@@ -80,7 +68,7 @@ svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo
 <text x="1075.0" y="483.0" class="t" text-anchor="middle">CQRS</text>
 <path d="M835,524 L835,568" class="a"/>
 <polygon points="835,568 830.0,559.0 840.0,559.0" class="ah"/>
-<text x="860" y="553.0" class="lb" text-anchor="middle">いいえ</text>
+<text x="860" y="553.0" class="lb" text-anchor="start">いいえ</text>
 <polygon points="835,568 950,612 835,656 720,612" class="q"/>
 <text x="835" y="607.5" class="t" text-anchor="middle">サービスを跨ぐ</text>
 <text x="835" y="626.5" class="t" text-anchor="middle">整合が必要?</text>
