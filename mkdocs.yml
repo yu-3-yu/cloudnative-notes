@@ -63,3 +63,4 @@ nav:
     - データ基盤: data.md
     - AI 基盤: ai.md
     - 配信・運用: operations.md
+  - 図の比較（試作）: diagram-compare.md
