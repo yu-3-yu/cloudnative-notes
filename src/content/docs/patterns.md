@@ -137,7 +137,7 @@ title: "アーキテクチャパターン早見表"
 | 2024-11 | Istio ambient mode が v1.24 で GA（サイドカー無しで mTLS） | <span class="badge badge-1">一次</span>（[Istio 公式](https://istio.io/latest/blog/2024/ambient-reaches-ga/)） |
 | 2026-12 | Istio の機能成熟度表で、ambient の ztunnel・waypoint の中核は **Stable**、マルチネットワークのマルチクラスタは **Beta**。Istio の最新は 1.32.2（12-17） | <span class="badge badge-1">一次</span>（[Feature Status](https://istio.io/latest/docs/releases/feature-stages/)。表は要約経由で確認） |
 | 2026-12 | Cilium の ztunnel による透過暗号化・Mutual Authentication は Beta | <span class="badge badge-1">一次</span> |
-| 2026-12（v1.38） | Pod レベルのリソース指定とインプレース再サイズが Stable（コンテナの再作成なしにリソースを調整） | <span class="badge badge-1">一次</span>（要約経由） |
+| 2026-12（v1.38） | Pod レベルのリソース指定とインプレース再サイズが Stable（コンテナの再作成なしにリソースを調整） | <span class="badge badge-1">一次</span> |
 | 2026 | Cilium・Istio・Linkerd・Envoy はいずれも Graduated | <span class="badge badge-1">一次</span> |
 
 ## 今後の動き

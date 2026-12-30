@@ -66,10 +66,10 @@ Kubernetes と CNCF 周辺の**事実の一覧**です（バージョン・数�
 |---|---|---|
 | 1.36 | VolumeGroupSnapshot、**MutatingAdmissionPolicy**、kubelet API の細かい認可 | ワークロード対応スケジューリング（Workload API・PodGroup API）が alpha |
 | 1.37（67 件: Stable 16 / Beta 23 / Alpha 27） | DRA の拡張（デバイス taint/toleration、extended resource の DRA 対応、NUMA 属性など）、Pod Certificates、ClusterTrustBundles | **マニフェスト型 Admission 制御が Beta**、ギャング・スケジューリングとワークロード対応プリエンプションが Beta へ、KubeletInUserNamespace（rootless）が Beta |
-| 1.38（69 件: Stable 12 / Beta 28 / Alpha 29） | **Pod レベルリソースとインプレース再サイズ**、DRA の分割可能デバイス・消費可能容量・バインディング条件、kuberc | ワークロード対応スケジューリングは Beta のまま**既定は無効**（トポロジー対応・CompositePodGroup・Job 連携が Beta、Deployment 連携は alpha）。**GA は v1.39 を目標**（専用ブログの記載） |
+| 1.38（69 件: Stable 12 / Beta 28 / Alpha 29） | **Pod レベルリソースとインプレース再サイズ**、DRA の分割可能デバイス・消費可能容量・バインディング条件、kuberc、informer のストリーミング list、SPDY から WebSocket への移行 | ワークロード対応スケジューリングはトポロジー対応・CompositePodGroup・Job 連携が Beta になり、**中核がすべて Beta**。ただし**既定は無効**で、Deployment 連携は alpha。**GA は v1.39 を目標**（当初は v1.38 で GA の計画だったが、プリエンプションの作業が残り 1 リリース延期。優先順位は変わりうると記載） |
 
 - 1.37 の廃止予告: kube-proxy `ipvs` モードは v1.40 で既定無効、v1.43 で削除予定。kube-dns は v1.40 以降パッケージ未提供の見込み。**ipvs を使っている環境は移行計画が必要**です <span class="badge badge-1">一次</span>（[v1.37 リリースブログ](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)）。
-- 1.38 の削除: `metrics.k8s.io/v1alpha1`・`apidiscovery.k8s.io/v2beta1`。`DynamicResourceAllocation` などいくつかの feature gate も削除（機能は残る）<span class="badge badge-2">二次</span>。**v1.38 のブログ本文は取得できず、要約でしか確認できていません**（版や項目は導入前に公式ブログの本文で確認してください）。
+- 1.38 の削除: `metrics.k8s.io/v1alpha1`・`apidiscovery.k8s.io/v2beta1`。**Stable で長く固定されていた feature gate が削除**（`DynamicResourceAllocation`・`NodeSwap`・`PodSchedulingReadiness`・`SupplementalGroupsPolicy` など）。「機能そのものは残り、スイッチだけが消える」と明記 <span class="badge badge-1">一次</span>。`LimitedSwap` のノードでは、Pod レベルのメモリ request と limit が等しい Pod にスワップが割り当てられなくなる変更もあります。
 - サポート期間内（直近3世代）に収める運用計画が必要です。マネージド K8s は提供版が遅れるため、**利用中のサービスがどの版まで対応しているか**も確認します。
 
 ## 主要ソフトウェアの現行版（2026-12 時点）
@@ -140,5 +140,5 @@ Kubernetes と CNCF 周辺の**事実の一覧**です（バージョン・数�
 ## 限界
 
 - 数字は確認日（2026-12-31）時点の公式ページの記載です。**予想は事実ではなく、外れる条件を併記しています。**
-- v1.38 のブログ本文は取得できず、要約でしか確認できていません。
+- v1.38 の記述は、リリースブログ本文（2026-12-16）とワークロード対応スケジューリングの専用ブログ（12-17）の記載です。リリースブログは Beta・Alpha の全項目を列挙していません。
 - 製品名は例示で、推奨ではありません。

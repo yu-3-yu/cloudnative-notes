@@ -68,7 +68,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 | 2025-12-09 | MCP が Agentic AI Foundation（Linux Foundation 傘下）へ寄贈 | <span class="badge badge-1">一次</span> |
 | 2026-03 | llm-d が Sandbox に受理（公式一覧の受理日は 2026-03-12）。v1.0 は 2026-10-20、v1.1.0 は 2026-12-07 | <span class="badge badge-1">一次</span> |
 | 2026-08 | Kubeflow が Graduated（発表 08-17） | <span class="badge badge-1">一次</span> |
-| 2026-08〜12（v1.37・v1.38） | DRA の周辺機能（デバイス taint/toleration、分割可能デバイス、消費可能容量など）が Stable 化し、`DynamicResourceAllocation` の feature gate が削除（機能は残る）。Workload API・PodGroup は alpha（v1.36）→ Beta（v1.37）。v1.38 でも Beta で既定は無効 | <span class="badge badge-1">一次</span>（v1.38 は要約経由） |
+| 2026-08〜12（v1.37・v1.38） | DRA の周辺機能（デバイス taint/toleration、分割可能デバイス、消費可能容量など）が Stable 化し、`DynamicResourceAllocation` の feature gate が削除（機能は残る）。Workload API・PodGroup は alpha（v1.36）→ Beta（v1.37）。v1.38 でも Beta で既定は無効 | <span class="badge badge-1">一次</span> |
 | 2026-09 | KubeRay が Sandbox に受理（09-28） | <span class="badge badge-1">一次</span> |
 | 2026-11-10 | HAMi が Incubating へ。OpenShell・Agent Substrate の Sandbox 受理を発表（受理日は 09-26・09-28） | <span class="badge badge-1">一次</span> |
 | 2026-11-21 | OpenTelemetry の GenAI 規約が別リポジトリへ移り v0.1.0 を公開（破壊的変更を含む） | <span class="badge badge-1">一次</span> |

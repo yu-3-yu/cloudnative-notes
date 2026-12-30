@@ -96,7 +96,7 @@ title: "セキュリティパターン"
 
 | 予想 | 根拠 | 外れる条件 |
 |---|---|---|
-| **PQC への対応が、署名・証明書基盤の要件に入ってくる** <span class="badge badge-4">予想</span> | Sigstore がタイムラインを前倒し、FISC 第14版の改訂主題に PQC、K8s の v1.38 に関連の feature gate があるとの記述（要約経由で確認） | 標準化団体の移行時期が後ろ倒しになった場合 |
+| **PQC への対応が、署名・証明書基盤の要件に入ってくる** <span class="badge badge-4">予想</span> | Sigstore がタイムラインを前倒し、FISC 第14版の改訂主題に PQC、K8s v1.38 で証明書署名要求の ML-DSA（耐量子署名）向け feature gate が既定で有効（リリースブログ） | 標準化団体の移行時期が後ろ倒しになった場合 |
 | **Admission は組み込みの機能へ寄る。複雑なポリシーは Kyverno・OPA が残る** <span class="badge badge-4">予想</span> | MutatingAdmissionPolicy の GA、マニフェスト型の Beta と、標準機能が毎リリース増えている。一方 Kyverno は 2026年に Graduated | 標準機能の表現力が不足したまま止まった場合 |
 | **エージェント隔離は 2027年も仕様が流動的** <span class="badge badge-4">予想</span> | 関連プロジェクトがすべて Sandbox（受理は 2026-09）で、実績が浅い | 複数のプロジェクトが Incubating に進んだ場合 |
 

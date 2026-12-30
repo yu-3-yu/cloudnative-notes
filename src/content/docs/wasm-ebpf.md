@@ -16,7 +16,7 @@ title: "Wasm と eBPF"
 | **Wasm を K8s のノードで実行** | 既存の K8s 運用に混ぜて動かしたい | ランタイムとシムの運用を持てない | runwasi の containerd シム |
 | **eBPF によるネットワーク・可観測性** | カーネルレベルで低オーバーヘッドの可視化・制御（L3〜L7、フロー可視化） | カーネル版と機能の対応を管理できない | Cilium（Graduated） |
 | **eBPF によるランタイム検知** | 侵入後の異常挙動の検知 | 検知だけで対応手順がない | Falco（Graduated。modern eBPF が既定） |
-| **eBPF によるノード単位の強制・追跡** | プロセス・ファイル・ネットワークの実行時ポリシー | 成熟度が評価できていない段階での本番強制 | Tetragon（Cilium 配下のリポジトリ） |
+| **eBPF によるノード単位の強制・追跡** | プロセス・ファイル・ネットワークの実行時ポリシー | 成熟度が評価できていない段階での本番強制 | Tetragon（Cilium のコンポーネント） |
 
 ## Wasm
 
@@ -42,7 +42,7 @@ title: "Wasm と eBPF"
 - **Cilium の暗号化**は IPsec・WireGuard に加え、**ztunnel による透過暗号化（Beta）**。Strict mode（暗号化されない通信を禁止）は egress・ingress で設定でき、ingress は WireGuard が必要。既知の制限として、**まだ検出されていないリモートエンドポイント宛ての egress が暗号化されずに出る場合がある**と記載されています <span class="badge badge-1">一次</span>（[Cilium Docs](https://docs.cilium.io/en/stable/security/network/encryption/)）。
 - **Cilium Service Mesh** は Ingress・Gateway API・GAMMA・Istio 連携・L7 制御を扱い、**Mutual Authentication は Beta** です。メッシュ全体の GA/Beta ラベルはページにありません <span class="badge badge-1">一次</span>（[Cilium Docs](https://docs.cilium.io/en/stable/network/servicemesh/)）。
 - **Falco は Graduated**（2024-02-29）。ドライバーは **modern eBPF probe が既定**、カーネルモジュールも選択可 <span class="badge badge-1">一次</span>（[Falco Docs](https://falco.org/docs/concepts/event-sources/kernel/)）。
-- **Tetragon** の最新は v1.8.0（10-30、年は GitHub の表示で未確認）。CNCF 上の位置づけは公式ページで確認できていません <span class="badge badge-3">未確認</span>。
+- **Tetragon・Hubble は、独立した CNCF プロジェクトではなく Cilium のコンポーネント**です（各 README の記載。CNCF の Graduated・Incubating・Sandbox の一覧にも載っていません）。Tetragon の最新は v1.8.0（10-30）<span class="badge badge-1">一次</span>。
 - **Pixie は CNCF Sandbox**（2021-06-22）。プロジェクトページの活動指標ではコントリビューターが前年比 50% 減と表示されています <span class="badge badge-1">一次</span>（採用前は活動状況を確認）。
 - **eBPF Foundation** は 2026-12 に、Linux の eBPF の独立セキュリティ評価（25 件の指摘、うち 24 件はアップストリームで修正）を公表しています <span class="badge badge-1">一次</span>（[eBPF Foundation](https://ebpf.foundation/announcements/)）。
 
@@ -71,4 +71,3 @@ title: "Wasm と eBPF"
 
 - CNCF に eBPF の公式ホワイトペーパーは見つかりませんでした（TAG Runtime のページを確認）<span class="badge badge-3">未確認</span>。
 - 性能比較は扱いません。
-- Hubble の公式ドキュメントのページは確認時に取得できず、状態は未確認です。
