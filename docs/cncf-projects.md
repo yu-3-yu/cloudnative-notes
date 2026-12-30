@@ -41,13 +41,14 @@ flowchart LR
 | 2026-05-21 | OpenTelemetry が Graduated | <span class="badge badge-1">一次</span> |
 | 2026-08 | Cloud Native Buildpacks が Graduated（発表 08-11）、Kubeflow が Graduated（発表 08-17） | <span class="badge badge-1">一次</span> |
 | 2026-09-07 | Karmada が Graduated | <span class="badge badge-1">一次</span> |
-| 2026-11-10 | KubeVirt が Graduated（NATS も同日の発表に Graduated として記載、個別日付は不明）、CloudNativePG・k8gb・Meshery・Open Cluster Management・HAMi が Incubating へ | <span class="badge badge-1">一次</span> |
+| 2026-11-02 | NATS が Graduated | <span class="badge badge-1">一次</span> |
+| 2026-11-10 | KubeVirt が Graduated、CloudNativePG・k8gb・Meshery・Open Cluster Management・HAMi が Incubating へ | <span class="badge badge-1">一次</span> |
 | 2026-11-10 | OpenShell・Agent Substrate が新規 Sandbox | <span class="badge badge-1">一次</span> |
 
 !!! note "卒業日の確認結果（2026-12-30 追加調査）"
     - **Karmada**: CNCF 発表は 2026-09-07 付け（KubeCon China・上海で発表。報道は 09-08 とするものもあり、日付に1日の揺れ）<span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/09/07/cloud-native-computing-foundation-announces-karmada-graduation/)）
     - **KubeVirt**: 2026-11-10（KubeCon NA）。Sandbox 受理 2019-09、Incubating 2022-04 を経て卒業 <span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/11/10/cloud-native-computing-foundation-announces-kubevirt-graduation/)）
-    - **NATS**: Graduated であることは cncf.io/projects と 2026-11-10 の発表で確認済み。**個別の卒業発表と日付は見つからず**、卒業日は不明 <span class="badge badge-3">未確認</span>
+    - **NATS**: **2026-11-02 に Graduated**（2018-03-15 に Incubating として受理）<span class="badge badge-1">一次</span>（[CNCF プロジェクトページ](https://www.cncf.io/projects/nats/)）。個別の卒業発表記事は見つかっていません
     - **Cloud Native Buildpacks**: 発表 2026-08-11 <span class="badge badge-1">一次</span>
 
 ## CNCF の外にあるが重要なもの（追加調査の結果）
@@ -55,7 +56,7 @@ flowchart LR
 | 領域 | 技術 | 位置づけ | 確度 |
 |---|---|---|---|
 | 署名・来歴 | **Sigstore** | **OpenSSF の Graduated プロジェクト**（OpenSSF ブログ 2024-03-20）。CNCF ではない | <span class="badge badge-1">一次</span>（[OpenSSF/Sigstore](https://blog.sigstore.dev/sigstore-openssf-graduation/)） |
-| 署名・来歴 | **SLSA** | OpenSSF の仕様。**v1.0 は 2023-04-19 公開**。GitHub リポジトリには 1.2 の記載もあるが、最新版は slsa.dev で要確認 | v1.0: <span class="badge badge-1">一次</span>（[Linux Foundation](https://www.linuxfoundation.org/press/openssf-announces-slsa-version-1.0-release)）／最新版: <span class="badge badge-3">未確認</span> |
+| 署名・来歴 | **SLSA** | OpenSSF の仕様。**v1.0 は 2023-04-19 公開**。slsa.dev の仕様ページは **v1.2（Approved）**、前版は v1.1。v1.1・v1.2 の公開日はページに記載なし | <span class="badge badge-1">一次</span>（[slsa.dev](https://slsa.dev/spec/)、[v1.0 発表](https://www.linuxfoundation.org/press/openssf-announces-slsa-version-1.0-release)） |
 | スキャナー | **Trivy** | **Aqua Security のオープンソース**で CNCF プロジェクトではない。Harbor の既定スキャナーとして統合 | <span class="badge badge-2">二次</span>（[Aqua](https://www.aquasec.com/news/aqua-security-more-platforms-add-trivy-container-scanning-tool/)） |
 | 推論エンジン | **vLLM** | **PyTorch Foundation のホスト プロジェクト**（2025-05-07 発表。2024-07 に UC Berkeley が Linux Foundation へ寄贈）。CNCF ではない | <span class="badge badge-1">一次</span>（[PyTorch Foundation](https://pytorch.org/blog/pytorch-foundation-welcomes-vllm/)） |
 | ジョブキュー | **Kueue** | **Kubernetes SIG Apps のサブプロジェクト**で、WG Batch の下で開発。CNCF 個別プロジェクトではない | <span class="badge badge-1">一次</span>（[Kueue 公式](https://kueue.sigs.k8s.io/)） |
@@ -64,7 +65,7 @@ flowchart LR
 | AI 実行基盤 | **KubeRay** | CNCF Sandbox（受理 2026-09-28、寄贈発表 2026-11-10） | <span class="badge badge-2">二次</span>（[InfoQ](https://www.infoq.com/news/2026/11/kuberay-cncf-sandbox/)、[CNCF ブログ](https://www.cncf.io/blog/2026/11/10/donating-kuberay-to-cncf/)） |
 | サンドボックス | **gVisor・OpenRL・Agent Substrate** | Google が寄贈し CNCF Sandbox に受理（OpenRL はセルフホスト型の強化学習ポストトレーニング基盤） | <span class="badge badge-2">二次</span> |
 | エージェント接続 | **MCP（Model Context Protocol）** | **Agentic AI Foundation（Linux Foundation 傘下）**へ寄贈（2025-12-09）。CNCF ではない | <span class="badge badge-1">一次</span>（[Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)） |
-| 段階的デリバリー | **Flagger** | Flux との関係を確認できる情報が得られず | <span class="badge badge-3">未確認</span> |
+| 段階的デリバリー | **Flagger** | **Flux ファミリーの一部**（リポジトリは fluxcd 組織、公式ドキュメントに「part of Flux family of GitOps tools」）。カナリア・A/B・ブルーグリーンを実装。CNCF 上の位置づけは **Flux の一部として扱う**（Flux は Graduated）。ドキュメントは「CNCF project」、GitHub README は「graduated project」と書き、表現が揺れる | <span class="badge badge-1">一次</span>（[Flagger 公式](https://fluxcd.io/flagger/)、[GitHub](https://github.com/fluxcd/flagger)） |
 
 !!! warning "Trivy に関する報道（単一の情報源）"
     検索結果の1件に、2026年2〜3月に Trivy が2回の攻撃を受けたとする記述がありました。**一次情報では未確認**です。サプライチェーンに関わるツールなので、利用中なら Aqua 公式のセキュリティ告知を直接確認してください <span class="badge badge-3">未確認</span>。

@@ -82,5 +82,5 @@ flowchart TD
 ## 限界
 
 - **Karpenter** は SIG Autoscaling 側のプロジェクト、**Trivy** は Aqua Security のオープンソースで、どちらも CNCF 個別プロジェクトではありません <span class="badge badge-2">二次</span>。
-- **Flagger** と Flux の関係は確認できていません <span class="badge badge-3">未確認</span>。
+- **Flagger** は Flux ファミリーの一部（fluxcd 組織）で、Istio・Linkerd・Gateway API などと連携してカナリア・A/B・ブルーグリーンを実装します。CNCF 上の成熟度は Flux に準じます（Flagger 単独の表記はドキュメントと README で揺れる） <span class="badge badge-1">一次</span>（[Flagger 公式](https://fluxcd.io/flagger/)）。
 - ツール選定は組織の既存資産で結論が変わります。

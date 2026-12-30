@@ -109,5 +109,5 @@ flowchart LR
 
 - **vLLM は PyTorch Foundation のホスト プロジェクト**（2025-05-07）で CNCF ではありません <span class="badge badge-1">一次</span>。
 - **Kueue と Karpenter の連携**: Kueue v0.21 が alpha の CapacityBuffer 承認チェックを追加し、Karpenter v1.14 以降が対応（いずれも feature gate が必要）<span class="badge badge-1">一次</span>（[Kubernetes ブログ 2026-12-08](https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/)）。
-- WG Workload-aware Scheduling は 2026-05 に提案された段階で、正式承認は未確認 <span class="badge badge-3">未確認</span>。
+- **WG Workload-aware Scheduling** は Kubernetes コミュニティの Working Group として登録済み（憲章あり）で、範囲はワークロード単位・トポロジー対応のスケジューリングを core に入れること。ジョブキューやクォータ基盤の構築は範囲外（Kueue・Volcano が上に載る土台を提供）。憲章に承認日の記載はない <span class="badge badge-1">一次</span>（[kubernetes.dev](https://www.kubernetes.dev/community/community-groups/wg/workload-aware-scheduling/)）。
 - 性能比較・ベンチマークは扱いません。
