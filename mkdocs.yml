@@ -54,5 +54,12 @@ markdown_extensions:
 
 nav:
   - ホーム: index.md
-  - 最先端動向: trends.md
-  - アーキテクチャパターン早見表: patterns.md
+  - 最先端動向:
+    - 動向と数字: trends.md
+    - CNCF プロジェクト一覧: cncf-projects.md
+  - パターン:
+    - アーキテクチャパターン早見表: patterns.md
+    - セキュリティ: security.md
+    - データ基盤: data.md
+    - AI 基盤: ai.md
+    - 配信・運用: operations.md
