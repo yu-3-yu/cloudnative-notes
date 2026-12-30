@@ -1,4 +1,4 @@
-.badge { display: inline-block; padding: 0 .5em; border-radius: 4px; font-size: .68rem; font-weight: 700; }
+.badge { display: inline-block; padding: .05em .55em; border-radius: 4px; font-size: .78rem; line-height: 1.5; font-weight: 700; vertical-align: .05em; }
 .badge-1 { background: #e3f4e6; color: #1f6b2e; }
 .badge-2 { background: #fff4d6; color: #7a5a00; }
 .badge-3 { background: #fde4e4; color: #9b2c2c; }
@@ -16,3 +16,12 @@
 .diagram .dia-dark { display: none; }
 :root[data-theme='dark'] .diagram .dia-light { display: none; }
 :root[data-theme='dark'] .diagram .dia-dark { display: block; }
+
+/* 本文の幅（既定 45rem は表が窮屈になるため広げる） */
+:root { --sl-content-width: 62rem; --sl-sidebar-width: 16rem; }
+
+/* 表: 見出し行の背景・行の縞・文字サイズ・セルの余白 */
+.sl-markdown-content table { font-size: .9rem; }
+.sl-markdown-content :is(th, td) { padding: .55rem .75rem; vertical-align: top; }
+.sl-markdown-content thead th { background: var(--sl-color-gray-6); white-space: nowrap; }
+.sl-markdown-content tbody tr:nth-child(even) { background: var(--sl-color-gray-7); }
