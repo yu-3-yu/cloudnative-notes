@@ -207,7 +207,7 @@ def overview():
     s.box(60, 56, 380, 66, "プラットフォームエンジニアリング", "b", "Backstage（Incubating）")
     s.box(520, 56, 380, 66, "GitOps", "b", "Argo・Flux（Graduated）")
     s.group(20, 180, 920, 200, "実行基盤")
-    s.box(50, 218, 180, 130, "Kubernetes", "k", "v1.36（2026-04）")
+    s.box(50, 218, 180, 130, "Kubernetes", "k", "v1.38（2026-12）")
     s.box(270, 218, 190, 130, "ネットワーク", "n", "Gateway API\nCilium・Istio ambient")
     s.box(490, 218, 210, 130, "AI 基盤", "n", "DRA・Kubeflow\nKServe・llm-d")
     s.box(730, 218, 180, 130, "VM・エッジ", "n", "KubeVirt・KubeEdge")
