@@ -36,16 +36,37 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 ### 1. Kubernetes の現在のバージョン
 
-- **v1.36「ハル（Haru）」が 2026-04-22 に公開**。公式リリースページの最新パッチは **1.36.8（2026-12-08）** <span class="badge badge-1">一次</span>（[リリースブログ](https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/)）。
-- v1.36 の主な点: VolumeGroupSnapshot が GA、**MutatingAdmissionPolicy が GA**（Admission Webhook の標準的な代替）、kubelet API の細かい認可が GA、ワークロード対応スケジューリング（Workload API・PodGroup API）が alpha <span class="badge badge-1">一次</span>。
-- マイナーバージョンは年3回。サポート期間内（直近3世代）に収める運用計画が必要です。
+- **最新は v1.38「The Lotus of the Heart」（2026-12-16 公開）**。公式リリースページの最新パッチは 1.38.0、1.37.4、1.36.8、1.35.12（いずれも 2026-12-08 時点のパッチ。1.38.0 のみ 12-16）<span class="badge badge-1">一次</span>（[リリース情報](https://kubernetes.io/releases/)、[v1.38 リリースブログ](https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/)）。
+- リリースは年3回。直近は v1.36（2026-04-22）、**v1.37「Garhwal」（2026-08-26）**、v1.38（2026-12-16）。公式ページは保守対象を「直近3つのマイナー（1.38・1.37・1.36）」と記載し、1.35 は 2026-12-28 から maintenance mode（EOL は 2027-02-28）です。
+
+| 版 | 公開日 | EOL | 備考 |
+|---|---|---|---|
+| 1.38 | 2026-12-16 | 2028-02-28 | 最新 |
+| 1.37 | 2026-08-26 | 2027-10-28 | |
+| 1.36 | 2026-04-22 | 2027-06-28 | |
+| 1.35 | — | 2027-02-28 | 2026-12-28 から maintenance mode |
+| 1.34 | — | 2026-10-27 | **EOL 済み**（最終 1.34.13） |
+
+<span class="badge badge-1">一次</span> 出典: [kubernetes.io/releases](https://kubernetes.io/releases/)、[パッチリリース](https://kubernetes.io/releases/patch-releases/)。1.39 のスケジュールは公式ページに日付の記載がありません。
+
+**直近3リリースの主な点**（個数は各リリースブログの集計）:
+
+| 版 | Stable 昇格の例 | Beta・Alpha の注目点 |
+|---|---|---|
+| 1.36 | VolumeGroupSnapshot、**MutatingAdmissionPolicy**、kubelet API の細かい認可 | ワークロード対応スケジューリング（Workload API・PodGroup API）が alpha |
+| 1.37（67 件: Stable 16 / Beta 23 / Alpha 27） | DRA の拡張（デバイス taint/toleration、extended resource の DRA 対応、NUMA 属性など）、Pod Certificates、ClusterTrustBundles | **マニフェスト型 Admission 制御が Beta**、ワークロード対応スケジューリング（ギャング・スケジューリング等）が Beta へ、CompositePodGroup（alpha） |
+| 1.38（69 件: Stable 12 / Beta 28 / Alpha 29） | **Pod レベルリソースとインプレース再サイズ**、DRA の分割可能デバイス・消費可能容量・バインディング条件 | Job の `spec.scheduling` 経由のワークロード対応スケジューリングが Beta（既定は無効）、Deployment 対応は alpha |
+
+- 1.37 の廃止予告: kube-proxy `ipvs` モードは v1.40 で既定無効、v1.43 で削除予定。kube-dns は v1.40 以降パッケージ未提供の見込み。**ipvs を使っている環境は移行計画が必要**です <span class="badge badge-1">一次</span>（[v1.37 リリースブログ](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)）。
+- 1.38 の削除: `metrics.k8s.io/v1alpha1`・`apidiscovery.k8s.io/v2beta1`。`DynamicResourceAllocation` などいくつかの feature gate も削除（機能は残る）<span class="badge badge-2">二次</span>（v1.38 の記述は要約経由で確認。導入前は公式ブログの本文で確認）。
+- サポート期間内（直近3世代）に収める運用計画が必要です。マネージド K8s は提供版が遅れるため、**利用中のサービスがどの版まで対応しているか**も確認します。
 
 ### 2. AI ワークロードの K8s 化
 
 | 事実 | 確度 |
 |---|---|
-| **Dynamic Resource Allocation（DRA）は v1.34 で GA**（リリース告知）。公式ドキュメントの記載は版が異なる（v1.35 安定と読める記述あり）ため、利用版では公式ドキュメントで確認 | <span class="badge badge-1">一次</span>（[v1.34 DRA ブログ](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/)） |
-| **Certified Kubernetes AI Conformance Program** は 2025-11 の KubeCon NA で開始。2026-03 に認定数がほぼ倍増、エージェント型ワークロードも検証対象に拡張。2026-11 時点で 40 プラットフォーム | <span class="badge badge-1">一次</span>（[開始発表](https://www.cncf.io/announcements/2025/11/11/cncf-launches-certified-kubernetes-ai-conformance-program-to-standardize-ai-workloads-on-kubernetes/)） |
+| **Dynamic Resource Allocation（DRA）は v1.34 で GA**（リリース告知）。その後 v1.37・v1.38 でも DRA の周辺機能が Stable 化（分割可能デバイス、消費可能容量など）し、v1.38 で `DynamicResourceAllocation` の feature gate が削除された（機能は残る）。版ごとの差は利用版の公式ドキュメントで確認 | <span class="badge badge-1">一次</span>（[v1.34 DRA ブログ](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/)） |
+| **Certified Kubernetes AI Conformance Program** は 2025-11 の KubeCon NA で開始。2026-03 に認定数がほぼ倍増、エージェント型ワークロードも検証対象に拡張。2026-11 時点で 40 プラットフォーム。要件のチェックリストは **v1.37 版が最新**（`cncf/k8s-ai-conformance`）で、v1.37 から自動テストによる検証が加わる | <span class="badge badge-1">一次</span>（[開始発表](https://www.cncf.io/announcements/2025/11/11/cncf-launches-certified-kubernetes-ai-conformance-program-to-standardize-ai-workloads-on-kubernetes/)） |
 | **Kubeflow が Graduated**（2026-08-17 発表） | <span class="badge badge-1">一次</span> |
 | **KServe は Incubating**（2025-09-29 受理） | <span class="badge badge-1">一次</span> |
 | **llm-d** は Sandbox として 2026-03-24 に受理、1.0 リリース済み（2026-11 時点） | <span class="badge badge-1">一次</span> |
@@ -58,7 +79,7 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 ### 3. ネットワーク入口: Ingress から Gateway API へ
 
 - **ingress-nginx は 2026年3月に退役**。以後リリース・バグ修正・セキュリティ更新なし。既存の導入は動くが、Kubernetes Steering・Security Response 委員会が継続利用の危険を声明で警告 <span class="badge badge-1">一次</span>（[退役告知](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)、[2026-01 声明](https://www.kubernetes.io/blog/2026/01/29/ingress-nginx-statement/)）。
-- 後継は **Gateway API**。ただしドロップイン置換ではなく、`nginx.ingress.kubernetes.io` アノテーションの大半は新コントローラーで動かない。**移行は実作業になる**。
+- 後継は **Gateway API**（最新は **v1.7.1**、2026-12-18 時点。v1.6 で TCPRoute・UDPRoute が Standard へ）<span class="badge badge-1">一次</span>（[Gateway API](https://gateway-api.sigs.k8s.io/)、[v1.6 ブログ](https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/)）。移行支援として **ingress2gateway**（1.0 は 2026-03-20、最新 v1.2.0 は ingress-nginx のアノテーション対応を含む）と公式の移行ガイドがあります（[1.0 発表](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/)、[ingress-nginx 利用者向けガイド](https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress-nginx/)）。ただしドロップイン置換ではなく、`nginx.ingress.kubernetes.io` アノテーションの大半は新コントローラーで動かない。**移行は実作業になる**。
 - 注意: これは**コミュニティ版 ingress-nginx** の話で、F5/NGINX の商用・OSS 製品とは別物。
 
 ### 4. サービスメッシュとネットワーク
@@ -93,11 +114,38 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 - Karpenter は Kubernetes SIG Autoscaling 側、Trivy は Aqua Security のオープンソースで、CNCF 個別プロジェクトではありません <span class="badge badge-2">二次</span>。
 - 詳細は [配信・運用](/cloudnative-notes/operations/)。
 
-### 10. 日本企業の実務への含意（見立て）
+### 10. 主要ソフトウェアの現行版（2026-12 時点）
+
+各プロジェクトの公式サイト・GitHub のリリースページで確認した「Latest」表記です。GitHub のリリース日は年が表示されない場合があり、ページの更新情報から 2026 年と判断したものを含みます。
+
+| ソフトウェア | 現行版 | 日付 | 備考 |
+|---|---|---|---|
+| Kubernetes | 1.38.0 | 2026-12-16 | 上記参照 |
+| Gateway API | v1.7.1 | 12-18 | |
+| Istio | 1.32 系（1.32.2 表示） | — | パッチ日は未確認 |
+| Cilium | 1.20.6 | 12-17 | 1.21 は pre-release |
+| Argo CD | v3.6.7 | 2026-12-15 | v3.7.0-rc1 あり |
+| Prometheus | 3.17.0 | 2026-12-10 | |
+| CloudNativePG | 1.31.0 | 2026-12-10 | PostgreSQL 19 対応 |
+| Kueue | v0.21.2 | 12-17 | |
+| llm-d | v1.1.0 | 12-07 | 1.0 は 10-20 |
+
+<span class="badge badge-1">一次</span> 各プロジェクトの公式リリースページ。**採用時は必ず最新を再確認**してください。
+
+### 11. 日本企業の実務への含意（見立て）
 
 - 基盤はマネージド K8s が既定。AI Conformance の認定プラットフォームかどうかが調達の判断材料になりうる。
 - 運用人材は、全チーム教育よりプラットフォームチームへの集約が現実的（調査でも最大の障壁は技術より文化変革）。
 - 規制業界は、署名・来歴・監査ログ・データ所在の説明責任が先に問われる。
+
+## 直近のイベント
+
+| イベント | 日程 | 場所 |
+|---|---|---|
+| KubeCon + CloudNativeCon Europe 2027 | 2027-03-15〜18 | バルセロナ（スペイン） |
+| KubeCon + CloudNativeCon North America 2027 | 2027-11-08〜11 | ニューオーリンズ（米国） |
+
+<span class="badge badge-1">一次</span> [CNCF イベント](https://www.cncf.io/events/)。日本・中国・インドの開催は CNCF のイベントページで確認できませんでした。
 
 ## 追う順番
 

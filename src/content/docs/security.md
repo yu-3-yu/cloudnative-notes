@@ -16,7 +16,7 @@ title: "セキュリティパターン"
 
 | パターン | 使う | 避ける・注意 | 主な技術（成熟度） |
 |---|---|---|---|
-| **ポリシー as コード（Admission 制御）** | 全クラスタに最低限の基準（特権禁止、レジストリ制限）を強制 | ポリシーを入れただけで例外管理がない（運用が止まる） | Kyverno（Graduated）、OPA（Graduated）、Kubernetes MutatingAdmissionPolicy（v1.36 GA） |
+| **ポリシー as コード（Admission 制御）** | 全クラスタに最低限の基準（特権禁止、レジストリ制限）を強制 | ポリシーを入れただけで例外管理がない（運用が止まる） | Kyverno（Graduated）、OPA（Graduated）、Kubernetes MutatingAdmissionPolicy（v1.36 GA）、マニフェスト型 Admission 制御（v1.37 で Beta。API サーバー起動時から適用できる） |
 | **ワークロード ID（ゼロトラスト）** | サービス間通信を IP でなく ID で認証・認可 | 少数サービスで過剰（まず NetworkPolicy） | SPIFFE・SPIRE（Graduated）、Istio・Linkerd（Graduated） |
 | **サービス間 mTLS** | 通信の暗号化と相互認証が要件 | メッシュ運用体制がない | Istio ambient（GA）、Linkerd、Cilium |
 | **ネットワークセグメンテーション** | 名前空間・テナント間の横移動を防ぐ | デフォルト許可のまま運用 | NetworkPolicy、Cilium（Graduated） |

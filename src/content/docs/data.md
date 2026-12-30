@@ -16,7 +16,7 @@ Kubernetes 上でデータを扱うときのパターンです。成熟度は [C
 
 | パターン | 使う | 避ける・注意 | 主な技術（成熟度） |
 |---|---|---|---|
-| **DB Operator** | 作成・フェイルオーバー・バックアップを宣言的に自動化 | Operator の運用知識がない | CloudNativePG（Incubating、2026-11 に昇格） |
+| **DB Operator** | 作成・フェイルオーバー・バックアップを宣言的に自動化 | Operator の運用知識がない | CloudNativePG（Incubating、2026-11 に昇格。最新 1.31.0 は 2026-12-10、PostgreSQL 19 対応。更新時にローリング更新が走る） |
 | **シャーディング（水平分割）** | 単一 DB の容量・書き込み上限を超える | 分割キーが決められない | Vitess（Graduated） |
 | **分散 KV / トランザクション KV** | 水平スケールする基盤ストア | 小規模、単純な KV で足りる | TiKV（Graduated） |
 | **イベントストリーミング基盤** | イベント駆動・CDC の土台、再生が必要 | 単純なキューで足りる（過剰） | Strimzi（Incubating、Kafka 用 Operator） |

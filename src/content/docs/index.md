@@ -6,7 +6,7 @@ title: "クラウドネイティブ ノート"
 
 | ページ | 内容 |
 |---|---|
-| [動向と数字](/cloudnative-notes/trends/) | Kubernetes v1.36、CNCF 年次調査、AI Conformance、ingress-nginx 退役、OpenTelemetry 卒業など |
+| [動向と数字](/cloudnative-notes/trends/) | Kubernetes v1.38、CNCF 年次調査、AI Conformance、ingress-nginx 退役、OpenTelemetry 卒業など |
 | [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/) | Graduated 41・Incubating 38 を用途別に整理、2026年の成熟度変化 |
 | [アーキテクチャパターン早見表](/cloudnative-notes/patterns/) | モノリス／マイクロサービス、キューイング、CQRS、Saga など。使う・避ける基準と構成図 |
 | [セキュリティ](/cloudnative-notes/security/) | ポリシー、ワークロード ID、供給網、ランタイム検知、エージェント隔離 |
