@@ -1,9 +1,12 @@
-# 図の比較（試作）
+---
+title: "図の比較（試作）"
+---
 
 同じ内容の図を、**Mermaid（自動配置）** と **静的 SVG（配置を手で決めたもの）** で並べます。見比べて、どちらを本採用するか決めるためのページです。
 
-!!! note "この SVG の作り方"
-    `tools/gen_diagrams.py`（Python のみ・外部ツール不要）で `docs/assets/diagrams/*.svg` を生成しています。ライト／ダークは **OS の設定**に追従します（サイトのトグルには連動しません）。
+:::note[この SVG の作り方]
+`tools/gen_diagrams.py`（Python のみ・外部ツール不要）で `public/diagrams/*.svg` を生成しています。ライト／ダークは **OS の設定**に追従します（サイトのトグルには連動しません）。
+:::
 
 ## 1. 全体像
 
@@ -32,7 +35,7 @@ flowchart TB
 
 ### 静的 SVG
 
-![クラウドネイティブの全体像](assets/diagrams/overview.svg)
+![クラウドネイティブの全体像](/cloudnative-notes/diagrams/overview.svg)
 
 ## 2. 選定フロー
 
@@ -57,7 +60,7 @@ flowchart TD
 
 ### 静的 SVG
 
-![アーキテクチャ選定フロー](assets/diagrams/decision-flow.svg)
+![アーキテクチャ選定フロー](/cloudnative-notes/diagrams/decision-flow.svg)
 
 ## 3. マイクロサービス構成
 
@@ -79,7 +82,7 @@ flowchart LR
 
 ### 静的 SVG
 
-![マイクロサービス構成](assets/diagrams/microservices.svg)
+![マイクロサービス構成](/cloudnative-notes/diagrams/microservices.svg)
 
 ## 比べるときの観点
 

@@ -1,11 +1,14 @@
-# CNCF プロジェクト一覧
+---
+title: "CNCF プロジェクト一覧"
+---
 
 [cncf.io/projects](https://www.cncf.io/projects/) の記載（確認日 **2026-12-30**）を、用途別に並べ直したものです。成熟度は CNCF の3段階（Sandbox → Incubating → Graduated）で、CNCF は Graduated と Incubating を「安定し、本番で成功裏に使われている」と位置づけています <span class="badge badge-1">一次</span>。
 
-!!! warning "このページの限界"
-    - 成熟度は公式ページの記載（<span class="badge badge-1">一次</span>）。**用途別の分類は本サイトの見立て**で、CNCF の公式分類（Landscape）とは異なります。
-    - 公式ページが示す件数は、Graduated **41**・Incubating **38**（ページの一覧を数えた結果で、ページ自体は合計を表示していません）。Sandbox は別ページで、ここでは主要な新規のみ触れます。
-    - 成熟度はプロジェクトの「完成度」ではなく、ガバナンス・採用実績・セキュリティ監査などの審査段階です。**成熟度が高い＝自社に合う、ではありません。**
+:::caution[このページの限界]
+- 成熟度は公式ページの記載（<span class="badge badge-1">一次</span>）。**用途別の分類は本サイトの見立て**で、CNCF の公式分類（Landscape）とは異なります。
+- 公式ページが示す件数は、Graduated **41**・Incubating **38**（ページの一覧を数えた結果で、ページ自体は合計を表示していません）。Sandbox は別ページで、ここでは主要な新規のみ触れます。
+- 成熟度はプロジェクトの「完成度」ではなく、ガバナンス・採用実績・セキュリティ監査などの審査段階です。**成熟度が高い＝自社に合う、ではありません。**
+:::
 
 ## 成熟度の意味
 
@@ -28,8 +31,9 @@ flowchart LR
 | **AI/ML・スケジューリング** | Kubeflow | KServe、HAMi、Fluid、Volcano |
 | **コスト・信頼性** | — | OpenCost、Chaos Mesh、Litmus、Microcks、metal3-io |
 
-!!! note "分類の揺れ"
-    Confidential Containers はセキュリティと実行基盤の両方に関係するため、両方に載せています。Harbor はレジストリですが、脆弱性スキャン・署名を持つためセキュリティ側に置きました。
+:::note[分類の揺れ]
+Confidential Containers はセキュリティと実行基盤の両方に関係するため、両方に載せています。Harbor はレジストリですが、脆弱性スキャン・署名を持つためセキュリティ側に置きました。
+:::
 
 ## 直近の変化（2026年）
 
@@ -45,11 +49,12 @@ flowchart LR
 | 2026-11-10 | KubeVirt が Graduated、CloudNativePG・k8gb・Meshery・Open Cluster Management・HAMi が Incubating へ | <span class="badge badge-1">一次</span> |
 | 2026-11-10 | OpenShell・Agent Substrate が新規 Sandbox | <span class="badge badge-1">一次</span> |
 
-!!! note "卒業日の確認結果（2026-12-30 追加調査）"
-    - **Karmada**: CNCF 発表は 2026-09-07 付け（KubeCon China・上海で発表。報道は 09-08 とするものもあり、日付に1日の揺れ）<span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/09/07/cloud-native-computing-foundation-announces-karmada-graduation/)）
-    - **KubeVirt**: 2026-11-10（KubeCon NA）。Sandbox 受理 2019-09、Incubating 2022-04 を経て卒業 <span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/11/10/cloud-native-computing-foundation-announces-kubevirt-graduation/)）
-    - **NATS**: **2026-11-02 に Graduated**（2018-03-15 に Incubating として受理）<span class="badge badge-1">一次</span>（[CNCF プロジェクトページ](https://www.cncf.io/projects/nats/)）。個別の卒業発表記事は見つかっていません
-    - **Cloud Native Buildpacks**: 発表 2026-08-11 <span class="badge badge-1">一次</span>
+:::note[卒業日の確認結果（2026-12-30 追加調査）]
+- **Karmada**: CNCF 発表は 2026-09-07 付け（KubeCon China・上海で発表。報道は 09-08 とするものもあり、日付に1日の揺れ）<span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/09/07/cloud-native-computing-foundation-announces-karmada-graduation/)）
+- **KubeVirt**: 2026-11-10（KubeCon NA）。Sandbox 受理 2019-09、Incubating 2022-04 を経て卒業 <span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/11/10/cloud-native-computing-foundation-announces-kubevirt-graduation/)）
+- **NATS**: **2026-11-02 に Graduated**（2018-03-15 に Incubating として受理）<span class="badge badge-1">一次</span>（[CNCF プロジェクトページ](https://www.cncf.io/projects/nats/)）。個別の卒業発表記事は見つかっていません
+- **Cloud Native Buildpacks**: 発表 2026-08-11 <span class="badge badge-1">一次</span>
+:::
 
 ## CNCF の外にあるが重要なもの（追加調査の結果）
 
@@ -67,8 +72,9 @@ flowchart LR
 | エージェント接続 | **MCP（Model Context Protocol）** | **Agentic AI Foundation（Linux Foundation 傘下）**へ寄贈（2025-12-09）。CNCF ではない | <span class="badge badge-1">一次</span>（[Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)） |
 | 段階的デリバリー | **Flagger** | **Flux ファミリーの一部**（リポジトリは fluxcd 組織、公式ドキュメントに「part of Flux family of GitOps tools」）。カナリア・A/B・ブルーグリーンを実装。CNCF 上の位置づけは **Flux の一部として扱う**（Flux は Graduated）。ドキュメントは「CNCF project」、GitHub README は「graduated project」と書き、表現が揺れる | <span class="badge badge-1">一次</span>（[Flagger 公式](https://fluxcd.io/flagger/)、[GitHub](https://github.com/fluxcd/flagger)） |
 
-!!! warning "Trivy に関する報道（単一の情報源）"
-    検索結果の1件に、2026年2〜3月に Trivy が2回の攻撃を受けたとする記述がありました。**一次情報では未確認**です。サプライチェーンに関わるツールなので、利用中なら Aqua 公式のセキュリティ告知を直接確認してください <span class="badge badge-3">未確認</span>。
+:::caution[Trivy に関する報道（単一の情報源）]
+検索結果の1件に、2026年2〜3月に Trivy が2回の攻撃を受けたとする記述がありました。**一次情報では未確認**です。サプライチェーンに関わるツールなので、利用中なら Aqua 公式のセキュリティ告知を直接確認してください <span class="badge badge-3">未確認</span>。
+:::
 
 ## 出典
 

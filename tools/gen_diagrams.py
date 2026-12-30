@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """静的 SVG の構成図を生成する（外部ツール不要）。
 
-使い方: python tools/gen_diagrams.py   → docs/assets/diagrams/*.svg
+使い方: python tools/gen_diagrams.py   → public/diagrams/*.svg
 ライト/ダークは SVG 内の prefers-color-scheme で切り替わる（OS 設定に追従）。
 """
 from html import escape
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "docs" / "assets" / "diagrams"
+OUT = Path(__file__).resolve().parent.parent / "public" / "diagrams"
 
 CSS = """
 svg{font-family:"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif}

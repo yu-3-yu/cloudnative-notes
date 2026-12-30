@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+﻿name: Deploy to GitHub Pages
 
 on:
   push:
@@ -19,15 +19,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: withastro/action@v3
         with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt
-      - run: mkdocs build --strict -f mkdocs.yml -d "$GITHUB_WORKSPACE/_site"
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
+          node-version: 24
 
   deploy:
     needs: build

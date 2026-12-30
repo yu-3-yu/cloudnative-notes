@@ -1,4 +1,5 @@
+node_modules/
+dist/
+.astro/
 site/
 _site/
-.cache/
-__pycache__/

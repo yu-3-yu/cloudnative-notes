@@ -1,9 +1,12 @@
-# 最先端動向
+---
+title: "最先端動向"
+---
 
 Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を中心にまとめます。確認日は **2026-12-30** です。
 
-!!! note "確度バッジの意味"
-    <span class="badge badge-1">一次</span> CNCF・Kubernetes・各プロジェクトの公式発表／公式ページで確認　<span class="badge badge-2">二次</span> 報道・第三者ブログで確認　<span class="badge badge-3">未確認</span> 公式情報では確認できていない（要検証）
+:::note[確度バッジの意味]
+<span class="badge badge-1">一次</span> CNCF・Kubernetes・各プロジェクトの公式発表／公式ページで確認　<span class="badge badge-2">二次</span> 報道・第三者ブログで確認　<span class="badge badge-3">未確認</span> 公式情報では確認できていない（要検証）
+:::
 
 ## 数字で見る現在地
 
@@ -19,8 +22,9 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 | 毎日モデルをデプロイする組織 | 7% | 同上 | <span class="badge badge-1">一次</span> |
 | 最大の障壁として「開発チームとの文化変革」を挙げた組織 | 47% | 同上 | <span class="badge badge-1">一次</span> |
 
-!!! warning "読むときの注意"
-    年次調査の回答数は 628 件で、母集団の代表とは限りません。ここでの「82%」は **コンテナ利用者のうち** の割合で、全企業の割合ではありません。
+:::caution[読むときの注意]
+年次調査の回答数は 628 件で、母集団の代表とは限りません。ここでの「82%」は **コンテナ利用者のうち** の割合で、全企業の割合ではありません。
+:::
 
 ## 全体像
 
@@ -45,7 +49,7 @@ flowchart TB
   GOV -.-> CORE
 ```
 
-詳細は各ページにあります。[CNCF プロジェクト一覧](cncf-projects.md)・[セキュリティ](security.md)・[データ基盤](data.md)・[AI 基盤](ai.md)・[配信・運用](operations.md)・[アーキテクチャパターン早見表](patterns.md)。
+詳細は各ページにあります。[CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)・[セキュリティ](/cloudnative-notes/security/)・[データ基盤](/cloudnative-notes/data/)・[AI 基盤](/cloudnative-notes/ai/)・[配信・運用](/cloudnative-notes/operations/)・[アーキテクチャパターン早見表](/cloudnative-notes/patterns/)。
 
 ## 主要テーマ
 
@@ -68,7 +72,7 @@ flowchart TB
 | 新規 Sandbox: **OpenShell**（NVIDIA 主導、エージェントのランタイム統制）、**Agent Substrate**（エージェントのゼロトラスト実行基盤） | <span class="badge badge-1">一次</span> |
 | 2027 年に新資格 **KAIA**・**CKIE**（推論エンジニア）を計画 | <span class="badge badge-1">一次</span> |
 
-詳細は [AI 基盤](ai.md)。
+詳細は [AI 基盤](/cloudnative-notes/ai/)。
 
 ### 3. ネットワーク入口: Ingress から Gateway API へ
 
@@ -90,12 +94,12 @@ flowchart TB
 
 - **Kyverno が 2026-03-24 に Graduated**（Falco は 2024-02-29、SPIFFE/SPIRE は 2022-09-20）<span class="badge badge-1">一次</span>。
 - Admission 制御は **MutatingAdmissionPolicy（v1.36 GA）** と **Kyverno/OPA** の棲み分けを検討。
-- 詳細は [セキュリティ](security.md)。
+- 詳細は [セキュリティ](/cloudnative-notes/security/)。
 
 ### 7. データ基盤
 
 - **CloudNativePG が 2026-11 に Incubating へ**（2025-01 に Sandbox 受理）<span class="badge badge-1">一次</span>。Strimzi（Kafka）は Incubating、Vitess・TiKV・Rook・NATS は Graduated。
-- 詳細は [データ基盤](data.md)。
+- 詳細は [データ基盤](/cloudnative-notes/data/)。
 
 ### 8. 仮想化・マルチクラスタ・エッジ
 
@@ -106,7 +110,7 @@ flowchart TB
 
 - **Backstage・OpenCost・Operator Framework・KubeVela・Tekton は Incubating**、**Argo・Flux・Crossplane・KEDA・Knative・Dapr は Graduated** <span class="badge badge-1">一次</span>。
 - Karpenter は Kubernetes SIG Autoscaling 側、Trivy は Aqua Security のオープンソースで、CNCF 個別プロジェクトではありません <span class="badge badge-2">二次</span>。
-- 詳細は [配信・運用](operations.md)。
+- 詳細は [配信・運用](/cloudnative-notes/operations/)。
 
 ### 10. 日本企業の実務への含意（見立て）
 
