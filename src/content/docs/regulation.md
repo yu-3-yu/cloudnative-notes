@@ -17,7 +17,18 @@ title: "規制・コンプライアンスの整理"
 | **個人情報保護法** | **令和8年の改正法が成立**（2026-04-07 に国会提出、07-10 成立、07-17 公布）。**主な施行は「公布から 2 年を超えない範囲で政令が定める日」**（遅くとも 2028-07 まで）で、具体的な日付はまだ決まっていない。公示送達のデジタル化など一部は公布から 6 か月後（2027-01 ごろ）。政令・規則の案のパブコメは 2027年1月下旬以降の予定。要点は下の節（[個人情報保護委員会](https://www.ppc.go.jp/personalinfo/legal/r8kaiseihogohou/)） | <span class="badge badge-1">一次</span>（概要資料とロードマップで確認。条文は PDF の文字化けで逐語確認できていないため、e-Gov 等で確認） |
 | **PCI DSS**（カード情報を扱う場合） | **v4.0.1**（2024-06-11 公開）が現行。**v4.0 は 2024-12-31 に廃止**。64 の新要件のうち 51 の「将来適用」要件は **2025-03-31 から必須**（[PCI SSC ブログ](https://blog.pcisecuritystandards.org/just-published-pci-dss-v4-0-1)、[将来適用要件](https://blog.pcisecuritystandards.org/now-is-the-time-for-organizations-to-adopt-the-future-dated-requirements-of-pci-dss-v4-x)）。**次の版は 2026-06-03〜07-20 に意見募集（RFC）を実施**したが、版名・公開日は公式に未発表（日本の公開イベントで 2028年第2四半期を目標とする発言の報道あり<span class="badge badge-2">二次</span>）。**クラウドは Cloud Computing Guidelines v3.0（2018-04、v3.x 時代の文書）、コンテナは Information Supplement v1.0（2022-09-09）が公式の補足文書** | <span class="badge badge-1">一次</span>（コンテナ文書の PDF 本文は未読） |
 | ISMAP（政府情報システム向けのクラウド評価制度） | 公式サイトにアクセスできず、状態を確認できていない | <span class="badge badge-3">未確認</span> |
-| **EU DORA**（EU の金融機関向け ICT リスク規則（Regulation (EU) 2022/2554）。EU 域内で事業を行う場合） | **2023-01-16 に発効、2025-01-17 から適用**（ESMA・EIOPA の公式ページ）。**重要な ICT 第三者サービス提供者（CTPP）の指定リストが公表済み**で、19 社（AWS、Google Cloud、Microsoft、Oracle、IBM など）。最初のリストは 2025-11、更新版は 2026-12（EBA 掲載の PDF。更新版では Digital Realty が追加され、InterXion が外れた）。**適用範囲**: EU の金融機関は、EU 域外の支店も含めて DORA の対象。EU 域外の子会社は、それ自体が対象の金融機関でなければ対象外（欧州委員会の Q&A）。日本の親会社の EU 子会社の扱いは、Q&A に明記がなく、EU で認可を受けた金融機関であれば対象になると読めるが**解釈**（[ESMA](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora)、[EIOPA](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)、[Q&A DORA137](https://www.eiopa.europa.eu/qa-regulation/questions-and-answers-database/dora-137-3195_en)） | <span class="badge badge-1">一次</span>（EUR-Lex の条文本体は取得できず、公式ページ経由。リストの公表日は PDF のメタデータと二次情報） |
+| **EU DORA**（EU の金融機関向け ICT リスク規則。EU 域内で事業を行う場合） | **2025-01-17 から適用**。重要な ICT 第三者サービス提供者（CTPP）のリストが公表済み。詳細は下の「EU DORA の要点」 | <span class="badge badge-1">一次</span> |
+
+### EU DORA の要点（EU で事業を行う場合）
+
+| 論点 | 確認できた内容 |
+|---|---|
+| 発効・適用 | **2023-01-16 に発効、2025-01-17 から適用**（[ESMA](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/digital-operational-resilience-act-dora)、[EIOPA](https://www.eiopa.europa.eu/digital-operational-resilience-act-dora_en)） |
+| CTPP の指定 | 重要な ICT 第三者サービス提供者として **19 社**（AWS、Google Cloud、Microsoft、Oracle、IBM など）のリストが公表済み。最初のリストは 2025-11、更新版は 2026-12（EBA 掲載の PDF）。更新版では Digital Realty が追加され、InterXion が外れた。公表日は PDF のメタデータと二次情報による |
+| 適用範囲 | EU の金融機関は、**EU 域外の支店も含めて** DORA の対象。EU 域外の子会社は、それ自体が対象の金融機関でなければ対象外（欧州委員会の Q&A: [DORA137](https://www.eiopa.europa.eu/qa-regulation/questions-and-answers-database/dora-137-3195_en)） |
+| 日本の親会社の EU 子会社 | Q&A に明記はない。EU で認可を受けた金融機関であれば対象になると読めるが、**解釈**である |
+
+<span class="badge badge-1">一次</span>（EUR-Lex の条文本体は取得できず、ESMA・EIOPA の公式ページ経由）
 
 ### 個人情報保護法の改正（令和8年）の要点: 委託・クラウドに関わるもの
 
@@ -46,20 +57,32 @@ title: "規制・コンプライアンスの整理"
 
 ## 要件の論点とパターンの対応（見立て）
 
-規制や基準の条文名ではなく、**問われやすい論点**からパターンを引く表です。
+規制や基準の条文名ではなく、**問われやすい論点**からパターンを引く表です。「証跡の例」は、説明を求められたときに出せる記録の例です。
 
-| 問われやすい論点 | 対応しうるパターン | 見るページ |
+| 問われやすい論点 | 対応しうるパターン | 証跡の例 | 見るページ |
+|---|---|---|---|
+| 誰が・いつ・何を変更したか（変更管理） | GitOps、変更の承認を Git に集約 | PR・承認の履歴、デプロイの記録 | [配信・運用](/cloudnative-notes/operations/) |
+| 本番に入るものの出所の説明（供給網） | 署名・SBOM と Admission での検証 | 署名と検証のログ、SBOM、例外の承認記録 | [セキュリティ](/cloudnative-notes/security/) |
+| 最小権限・職務分掌 | RBAC の最小化、ポリシー as コード | 権限の棚卸し、ポリシーの適用結果 | [セキュリティ](/cloudnative-notes/security/) |
+| 通信の保護・システム間の認証 | サービス間 mTLS、ワークロード ID | 証明書の発行・失効の記録、通信ポリシー | [セキュリティ](/cloudnative-notes/security/) |
+| 顧客データの分離（テナント分離） | 名前空間〜クラスタ分離、機密コンピューティング | 分離方式の設計書、アクセス制御の設定 | [セキュリティ](/cloudnative-notes/security/) |
+| 監査ログと検知 | ランタイム検知（Falco）、OTel による収集 | 改ざん防止した監査ログ、検知とその対応記録 | [セキュリティ](/cloudnative-notes/security/)、[配信・運用](/cloudnative-notes/operations/) |
+| 障害時の復旧（可用性・DR） | バックアップと復元演習、マルチクラスタ、SLO | 復元演習の実測 RTO、SLO の達成状況 | [データ基盤](/cloudnative-notes/data/)、[配信・運用](/cloudnative-notes/operations/) |
+| 外部委託先（クラウド事業者）の管理 | 出口の制御、可搬性の確保（Gateway API、OTel 等の標準 API）、データ所在の記録 | 委託契約の合意内容、データの所在・取扱いの記録 | [データ基盤](/cloudnative-notes/data/) |
+| AI の利用管理 | エージェントの隔離実行、認可と監査の先行設計 | 利用範囲の規程、エージェントの実行ログ | [AI 基盤](/cloudnative-notes/ai/) |
+| 暗号の将来対応（PQC） | 署名基盤の動向把握（Sigstore は PQC 対応のタイムラインを前倒しと公表、2026-10-02。[Sigstore ブログ](https://blog.sigstore.dev/)） | 暗号方式の棚卸し、移行計画 | [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/) |
+
+### 責任分界（共有責任モデル）
+
+クラウドを使うときは、**どこまでが事業者の責任で、どこからが自社の責任か**を分けて説明できる必要があります。
+
+| 層 | 主な責任 | 見落としやすい点 |
 |---|---|---|
-| 誰が・いつ・何を変更したかの追跡（変更管理） | GitOps、変更の承認を Git に集約 | [配信・運用](/cloudnative-notes/operations/) |
-| 本番に入るものの出所の説明（供給網） | 署名・SBOM と Admission での検証 | [セキュリティ](/cloudnative-notes/security/) |
-| 最小権限・職務分掌 | RBAC の最小化、ポリシー as コード | [セキュリティ](/cloudnative-notes/security/) |
-| 通信の保護・システム間の認証 | サービス間 mTLS、ワークロード ID | [セキュリティ](/cloudnative-notes/security/) |
-| 顧客データの分離（テナント分離） | 名前空間〜クラスタ分離、機密コンピューティング | [セキュリティ](/cloudnative-notes/security/) |
-| 監査ログと検知 | ランタイム検知（Falco）、OTel による収集 | [セキュリティ](/cloudnative-notes/security/)、[配信・運用](/cloudnative-notes/operations/) |
-| 障害時の復旧（可用性・DR） | バックアップと復元演習、マルチクラスタ、SLO | [データ基盤](/cloudnative-notes/data/)、[配信・運用](/cloudnative-notes/operations/) |
-| 外部委託先（クラウド事業者）の管理 | 出口の制御、可搬性の確保（Gateway API、OTel 等の標準 API）、データ所在の記録 | [データ基盤](/cloudnative-notes/data/) |
-| AI の利用管理 | エージェントの隔離実行、認可と監査の先行設計 | [AI 基盤](/cloudnative-notes/ai/) |
-| 暗号の将来対応（PQC） | 署名基盤の動向把握（Sigstore は PQC 対応のタイムラインを前倒しと公表、2026-10-02） | [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/) |
+| 物理・仮想基盤 | クラウド事業者 | 事業者の認証・監査報告の確認は自社の責任 |
+| マネージド K8s のコントロールプレーン | 事業者（版・更新の仕様は事業者に依存） | 更新の期限と自社のアドオンの対応 |
+| ノード・OS・アドオン | サービスにより異なる（自社が持つ範囲が広い） | セキュリティ更新の適用 |
+| ワークロード・設定・アクセス権 | 自社 | 権限の過剰付与、誤設定 |
+| データ（所在・暗号化・バックアップ） | 自社 | 復元演習と、データの所在の説明 |
 
 ## 進め方の目安
 
@@ -83,9 +106,7 @@ title: "規制・コンプライアンスの整理"
 | **AI の利用管理と耐量子暗号が、各種基準の改訂で共通のテーマになる** <span class="badge badge-4">予想</span> | FISC 第14版の改訂主題に AI と PQC が入っている。ほかの基準は確認できていないので、1 例からの推測 | 他の基準の改訂方針が異なる場合 |
 | **「例外運用の記録」「供給網の説明」が、技術要件として明文化される方向に進む** <span class="badge badge-4">予想</span> | 署名・来歴の仕様（SLSA v1.2）やポリシー as コードの標準機能化が進んでいる。規制側の動きは未確認 | 規制側が技術に中立のまま据え置かれる場合 |
 
-:::note[事実と予想の区別]
-「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
-:::
+事実と予想の区別は [このサイトについて](/cloudnative-notes/about/) を参照してください。
 
 ## 限界
 

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 440" width="560" height="440" role="img" aria-label="アプリケーション・プラットフォーム・基盤の3層を表すイラスト">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0e7490" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#2563eb" stop-opacity=".18"/>
+    </linearGradient>
+    <linearGradient id="a" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#06b6d4"/><stop offset="1" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="b" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0891b2"/><stop offset="1" stop-color="#4f46e5"/>
+    </linearGradient>
+    <filter id="s" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#0f172a" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect x="8" y="8" width="544" height="424" rx="28" fill="url(#bg)"/>
+  <!-- 基盤 -->
+  <g filter="url(#s)">
+    <rect x="48" y="300" width="464" height="96" rx="18" fill="#0f172a" fill-opacity=".86"/>
+  </g>
+  <g fill="none" stroke="#67e8f9" stroke-width="2.2">
+    <ellipse cx="116" cy="334" rx="30" ry="9"/><path d="M86 334v28c0 5 13 9 30 9s30-4 30-9v-28"/>
+    <ellipse cx="226" cy="334" rx="30" ry="9"/><path d="M196 334v28c0 5 13 9 30 9s30-4 30-9v-28"/>
+  </g>
+  <g fill="#67e8f9"><rect x="316" y="322" width="52" height="14" rx="5"/><rect x="316" y="344" width="52" height="14" rx="5" opacity=".7"/><rect x="316" y="366" width="52" height="14" rx="5" opacity=".45"/>
+    <rect x="392" y="322" width="52" height="14" rx="5"/><rect x="392" y="344" width="52" height="14" rx="5" opacity=".7"/><rect x="392" y="366" width="52" height="14" rx="5" opacity=".45"/></g>
+  <!-- プラットフォーム -->
+  <g filter="url(#s)">
+    <rect x="48" y="176" width="464" height="100" rx="18" fill="url(#b)"/>
+  </g>
+  <g fill="#fff">
+    <path d="M118 198l22 12.5v25L118 248l-22-12.5v-25z" fill-opacity=".95"/>
+    <path d="M214 198l22 12.5v25L214 248l-22-12.5v-25z" fill-opacity=".75"/>
+    <path d="M310 198l22 12.5v25L310 248l-22-12.5v-25z" fill-opacity=".55"/>
+    <path d="M406 198l22 12.5v25L406 248l-22-12.5v-25z" fill-opacity=".35"/>
+  </g>
+  <g stroke="#fff" stroke-opacity=".6" stroke-width="2"><path d="M140 223h30M236 223h30M332 223h30"/></g>
+  <!-- アプリ -->
+  <g filter="url(#s)">
+    <rect x="48" y="56" width="464" height="96" rx="18" fill="#fff"/>
+  </g>
+  <g>
+    <rect x="76" y="80" width="86" height="48" rx="12" fill="url(#a)"/>
+    <rect x="178" y="80" width="86" height="48" rx="12" fill="#e0f2fe"/>
+    <rect x="280" y="80" width="86" height="48" rx="12" fill="#e0f2fe"/>
+    <rect x="382" y="80" width="86" height="48" rx="12" fill="#e0f2fe"/>
+    <circle cx="97" cy="104" r="6" fill="#fff"/><rect x="110" y="98" width="38" height="12" rx="6" fill="#fff" opacity=".8"/>
+    <circle cx="199" cy="104" r="6" fill="#0891b2"/><rect x="212" y="98" width="38" height="12" rx="6" fill="#0891b2" opacity=".35"/>
+    <circle cx="301" cy="104" r="6" fill="#2563eb"/><rect x="314" y="98" width="38" height="12" rx="6" fill="#2563eb" opacity=".35"/>
+    <circle cx="403" cy="104" r="6" fill="#4f46e5"/><rect x="416" y="98" width="38" height="12" rx="6" fill="#4f46e5" opacity=".35"/>
+  </g>
+  <!-- 接続 -->
+  <g stroke="#0891b2" stroke-width="2.4" stroke-dasharray="3 6" stroke-linecap="round" opacity=".8">
+    <path d="M119 152v24M221 152v24M323 152v24M425 152v24M119 276v24M221 276v24M323 276v24M425 276v24"/>
+  </g>
+</svg>

@@ -12,9 +12,9 @@ title: "Wasm と eBPF"
 
 | 技術 | 使う | 避ける・注意 | 主な技術（成熟度） |
 |---|---|---|---|
-| **Wasm でサーバー側アプリを動かす** | 起動が極端に速い小さな関数、強い隔離、言語を選ばない拡張（プラグイン） | 既存のコンテナ資産で足りる、ライブラリや言語対応が揃っていない | wasmCloud（Incubating）、SpinKube（Sandbox） |
+| **Wasm でサーバー側アプリを動かす** | 起動が極端に速い小さな関数、言語ランタイム内のサンドボックスによる隔離（機能を明示的に渡す方式。VM の境界とは強さの種類が違う）、言語を選ばない拡張（プラグイン） | 既存のコンテナ資産で足りる、ライブラリや言語対応が揃っていない | wasmCloud（Incubating）、SpinKube（Sandbox） |
 | **Wasm を K8s のノードで実行** | 既存の K8s 運用に混ぜて動かしたい | ランタイムとシムの運用を持てない | runwasi の containerd シム |
-| **eBPF によるネットワーク・可観測性** | カーネルレベルで低オーバーヘッドの可視化・制御（L3〜L7、フロー可視化） | カーネル版と機能の対応を管理できない | Cilium（Graduated） |
+| **eBPF によるネットワーク・可観測性** | アプリを改修せずに、カーネルレベルで可視化・制御（L3〜L7、フロー可視化） | カーネル版と機能の対応を管理できない | Cilium（Graduated） |
 | **eBPF によるランタイム検知** | 侵入後の異常挙動の検知 | 検知だけで対応手順がない | Falco（Graduated。modern eBPF が既定） |
 | **eBPF によるノード単位の強制・追跡** | プロセス・ファイル・ネットワークの実行時ポリシー | 成熟度が評価できていない段階での本番強制 | Tetragon（Cilium のコンポーネント） |
 
@@ -64,10 +64,9 @@ title: "Wasm と eBPF"
 
 | 予想 | 根拠 | 外れる条件 |
 |---|---|---|
-| **サーバー側 Wasm は当面、限定用途（プラグイン・エッジ・小さな関数）にとどまる** <span class="badge badge-4">予想</span> | Docker が機能を非推奨にし、SpinKube は Sandbox、CNCF で Incubating は wasmCloud のみ（昇格まで 3 年以上かかった） | 大手のマネージドサービスが標準で採用した場合 |
+| **サーバー側 Wasm は当面、限定用途（プラグイン・エッジ・小さな関数）にとどまる** <span class="badge badge-4">予想</span> | SpinKube は Sandbox、CNCF で Incubating は wasmCloud のみ（昇格まで 3 年以上かかった）。本番での採用事例は、このサイトでは確認していない | 大手のマネージドサービスが標準で採用した場合 |
 | **eBPF は「製品の内部技術」として広がり、直接書く機会は増えない** <span class="badge badge-4">予想</span> | Cilium が Graduated、Falco の既定ドライバーが modern eBPF で、利用者は製品を通して使う | eBPF を直接扱う運用の需要が出た場合 |
 
 ## 限界
 
-- CNCF に eBPF の公式ホワイトペーパーは見つかりませんでした（TAG Runtime のページを確認）<span class="badge badge-3">未確認</span>。
 - 性能比較は扱いません。

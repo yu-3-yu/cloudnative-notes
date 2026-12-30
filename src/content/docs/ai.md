@@ -23,12 +23,12 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 | **GPU のスケジューリング** | 異種 GPU/NPU を宣言的に割り当て | GPU が少数で固定 | DRA（K8s で GA）、HAMi（Incubating） |
 | **GPU 共有** | 小さいモデルで GPU を分け合い利用率を上げる | 性能分離が厳密に必要 | HAMi（Incubating）、DRA の分割可能デバイス・消費可能容量（v1.38 で Stable）。MIG などはベンダー機能 |
 | **バッチ / ギャング・スケジューリング** | 分散学習を全 Pod 同時に起動 | 単発の小ジョブ | Volcano（Incubating）、Kueue（Kubernetes SIG Apps のサブプロジェクト。WG Batch で開発）、Kubernetes の Workload API・PodGroup（v1.36 で alpha、v1.37 で Beta。v1.38 でも Beta で**既定は無効**、GA は v1.39 が目標） |
-| **ML パイプライン** | データ処理→学習→調整→提供を再現可能に | 実験段階 | Kubeflow（Graduated） |
-| **分散コンピューティング** | Ray で学習・推論を分散 | Ray を使わない | KubeRay（Sandbox、2026-09-28 受理） |
+| **ML パイプライン** | データ処理→学習→調整→提供を再現可能に | ノートブック中心の実験段階（まず単一ジョブで足りる） | Kubeflow（Graduated） |
+| **分散コンピューティング** | Ray で学習・推論を分散 | Ray 以外の分散基盤で足りる | KubeRay（Sandbox、2026-09-28 受理） |
 | **データ局所性・キャッシュ** | 学習データの読み込みを高速化 | データが小さい | Fluid（Incubating） |
-| **強化学習・ポストトレーニング** | モデル調整を K8s ネイティブに | 利用予定なし | OpenRL（Sandbox。Google が寄贈） |
+| **強化学習・ポストトレーニング** | モデル調整を K8s ネイティブに | 内製のモデル調整の予定がない（API 提供のモデルで足りる） | OpenRL（Sandbox） |
 | **エージェントの隔離実行** | 信頼できないコード実行・ツール利用 | 社内の限定的な自動化 | Agent Substrate・OpenShell（Sandbox）、gVisor |
-| **AI の可観測性** | トークン・遅延・コストを追跡 | — | OpenTelemetry（Graduated）。GenAI 向けのセマンティック規約は別リポジトリ（semantic-conventions-genai）へ移り、v0.1.0 が 2026-11-21 公開。トークン使用量メトリクス名の変更を含み、安定版ではない <span class="badge badge-1">一次</span> |
+| **AI の可観測性** | トークン・遅延・コストを追跡 | 計装の責任（アプリ側か基盤側か）が未定 | OpenTelemetry（Graduated）。GenAI 向けのセマンティック規約は別リポジトリ（semantic-conventions-genai）へ移り、v0.1.0 が 2026-11-21 公開。トークン使用量メトリクス名の変更を含み、安定版ではない <span class="badge badge-1">一次</span> |
 
 ## パターン詳細
 
@@ -55,7 +55,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 
 ## 現実的な判断
 
-- **GPU の確保と利用率が、コストの大半**。スケジューリングより先に、需要予測と調達を確認する。
+- **GPU の確保と利用率が、コストの大きな部分を占めやすい**（見立て）。スケジューリングより先に、需要予測と調達を確認する。
 - 毎日デプロイする組織が 7% という数字は、**運用成熟度（MLOps）が技術より先に課題になる**ことを示唆する（見立て）。
 
 ## 最近の動き（事実）
@@ -79,7 +79,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 ### 事実（公表済みの予定）
 
 - ワークロード対応スケジューリング（Workload・PodGroup API、ギャング・スケジューリング、プリエンプション）は **v1.39 での GA を目標**（v1.38 の専用ブログ）<span class="badge badge-1">一次</span>。
-- **2027年に新資格 KAIA・CKIE（推論エンジニア）を計画** <span class="badge badge-1">一次</span>。
+- **2027年に新資格 KAIA・CKIE（推論エンジニア）を計画**（略称の正式名称は [CNCF の発表](https://www.cncf.io/announcements/2026/11/10/cncf-hits-major-milestones-with-global-community-growth-record-industry-investment-and-a-new-generation-of-projects-to-build-ai-systems-in-production/) を参照）<span class="badge badge-1">一次</span>。
 - AI Conformance のチェックリストは **v1.37 版が最新**。v1.38 版は確認できていません <span class="badge badge-1">一次</span>。
 
 ### 予想（過去の傾向からの見立て）
@@ -91,9 +91,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 | **AI・エージェント関連の Sandbox 受理が続く** <span class="badge badge-4">予想</span> | 2026年の Sandbox 受理 24 件に、KubeRay・llm-d・OpenShell・Agent Substrate・OpenRL など AI 関連が目立つ（名称からの判断） | 審査の方針が変わった場合 |
 | **OpenTelemetry の GenAI 規約は、安定版になるまで名称変更が続く** <span class="badge badge-4">予想</span> | v0.1.0 の時点で、トークン使用量メトリクスの名称変更など破壊的変更がある | 安定版の宣言が出た場合 |
 
-:::note[事実と予想の区別]
-「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
-:::
+事実と予想の区別は [このサイトについて](/cloudnative-notes/about/) を参照してください。
 
 ## 限界
 
@@ -101,3 +99,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 - **Kueue と Karpenter の連携**: Kueue v0.21 が alpha の CapacityBuffer 承認チェックを追加し、Karpenter v1.14 以降が対応（いずれも feature gate が必要）<span class="badge badge-1">一次</span>（[Kubernetes ブログ 2026-12-08](https://kubernetes.io/blog/2026/12/08/kueue-karpenter-capacitybuffers/)）。
 - **WG Workload-aware Scheduling** は Kubernetes コミュニティの Working Group として登録済み（憲章あり）で、範囲はワークロード単位・トポロジー対応のスケジューリングを core に入れること。ジョブキューやクォータ基盤の構築は範囲外（Kueue・Volcano が上に載る土台を提供）。憲章に承認日の記載はない <span class="badge badge-1">一次</span>（[kubernetes.dev](https://www.kubernetes.dev/community/community-groups/wg/workload-aware-scheduling/)）。
 - 性能比較・ベンチマークは扱いません。
+
+## 関連ページ
+
+[セキュリティ（エージェント隔離）](/cloudnative-notes/security/)・[配信・運用（観測・コスト）](/cloudnative-notes/operations/)・[データ基盤](/cloudnative-notes/data/)・[バージョンと日程](/cloudnative-notes/versions/)・[CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)

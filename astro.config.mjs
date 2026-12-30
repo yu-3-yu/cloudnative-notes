@@ -15,16 +15,19 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/yu-3-yu/cloudnative-notes' },
       ],
+      logo: { src: './src/assets/logo.svg', alt: '' },
+      favicon: '/favicon.svg',
+      components: { Footer: './src/components/Footer.astro' },
       customCss: ['./src/styles/custom.css'],
       sidebar: [
         { label: 'ホーム', slug: 'index' },
         {
-          label: '最先端動向',
+          label: 'はじめに',
           items: [
-            { label: '動向と数字', slug: 'trends' },
-            { label: 'CNCF プロジェクト一覧', slug: 'cncf-projects' },
-            { label: 'CNCF 全プロジェクト一覧', slug: 'cncf-all' },
-            { label: 'Wasm と eBPF', slug: 'wasm-ebpf' },
+            { label: 'このサイトについて', slug: 'about' },
+            { label: '課題から探す', slug: 'which' },
+            { label: '用語集', slug: 'glossary' },
+            { label: 'よくある質問', slug: 'faq' },
           ],
         },
         {
@@ -38,9 +41,27 @@ export default defineConfig({
           ],
         },
         {
-          label: '横断テーマ',
+          label: '進め方',
           items: [
-            { label: '規制・コンプライアンスの整理', slug: 'regulation' },
+            { label: '採用前チェックリスト', slug: 'checklist' },
+            { label: '導入ロードマップ', slug: 'roadmap' },
+            { label: '規制・コンプライアンス', slug: 'regulation' },
+          ],
+        },
+        {
+          label: '最先端動向',
+          items: [
+            { label: '動向と数字', slug: 'trends' },
+            { label: 'バージョンと日程', slug: 'versions' },
+            { label: 'CNCF プロジェクト一覧', slug: 'cncf-projects' },
+            { label: 'Wasm と eBPF', slug: 'wasm-ebpf' },
+            { label: 'CNCF 全プロジェクト一覧', slug: 'cncf-all' },
+          ],
+        },
+        {
+          label: '更新',
+          items: [
+            { label: '更新履歴', slug: 'changelog' },
           ],
         },
       ],

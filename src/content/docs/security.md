@@ -12,16 +12,26 @@ title: "セキュリティパターン"
 
 <figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-layers.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-layers.svg" alt="セキュリティの守る層" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-layers-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-layers-dark.svg" alt="セキュリティの守る層" /></a></figure>
 
+## 導入順の目安
+
+1. **基礎**: RBAC の最小化、NetworkPolicy、Pod Security の基準適用
+2. **ポリシー**: Admission 制御（Kyverno か OPA）
+3. **供給網**: 署名・SBOM → 検証の強制
+4. **実行時**: 検知（Falco）と対応手順
+5. **高度**: ワークロード ID、機密コンピューティング
+
 ## 早見表
 
 | パターン | 使う | 避ける・注意 | 主な技術（成熟度） |
 |---|---|---|---|
-| **ポリシー as コード（Admission 制御）** | 全クラスタに最低限の基準（特権禁止、レジストリ制限）を強制 | ポリシーを入れただけで例外管理がない（運用が止まる） | Kyverno（Graduated）、OPA（Graduated）、Kubernetes MutatingAdmissionPolicy（v1.36 GA）、マニフェスト型 Admission 制御（v1.37 で Beta。API サーバー起動時から適用できる） |
+| **Pod の最低基準（Pod Security Admission）** | 名前空間ごとに baseline／restricted を適用（特権・hostPath・root の制限） | 例外を黙認して形骸化する | Kubernetes 標準機能 |
+| **ポリシー as コード（Admission 制御）** | 全クラスタに最低限の基準（特権禁止、レジストリ制限）を強制 | ポリシーを入れただけで例外管理がない（運用が止まる） | Kyverno（Graduated）、OPA（Graduated）、Kubernetes の組み込みポリシー（ValidatingAdmissionPolicy、MutatingAdmissionPolicy は v1.36 で GA）、マニフェスト型 Admission 制御（v1.37 で Beta。API サーバー起動時から適用できる） |
 | **ワークロード ID（ゼロトラスト）** | サービス間通信を IP でなく ID で認証・認可 | 少数サービスで過剰（まず NetworkPolicy） | SPIFFE・SPIRE（Graduated）、Istio・Linkerd（Graduated） |
-| **サービス間 mTLS** | 通信の暗号化と相互認証が要件 | メッシュ運用体制がない | Istio ambient（GA）、Linkerd、Cilium |
+| **サービス間 mTLS** | 通信の暗号化と相互認証が要件 | メッシュ運用体制がない | Istio ambient（中核は Stable）、Linkerd（Graduated）、Cilium（暗号化は IPsec・WireGuard、相互認証は Beta） |
 | **ネットワークセグメンテーション** | 名前空間・テナント間の横移動を防ぐ | デフォルト許可のまま運用 | NetworkPolicy、Cilium（Graduated） |
 | **ランタイム脅威検知** | 侵入後の異常挙動（シェル起動、不審な通信）を検知 | 検知だけで対応手順がない | Falco（Graduated） |
-| **ソフトウェアサプライチェーン保護** | イメージの改ざん防止、監査対応 | 署名するだけで検証を強制しない | in-toto・TUF（Graduated）、Harbor（Graduated）、Notary Project（Incubating） |
+| **ソフトウェアサプライチェーン保護** | イメージの改ざん防止、監査対応 | 署名するだけで検証を強制しない | Sigstore（OpenSSF の Graduated。CNCF 外）、SLSA（仕様）、in-toto・TUF（Graduated）、Harbor（Graduated）、Notary Project（Incubating） |
+| **シークレット管理** | 認証情報を Git・イメージ・環境変数に埋め込まない。外部の金庫から取得し、ローテーションする | K8s Secret の Base64 を暗号化と誤解する。etcd の保存時暗号化なしで運用する | クラウドの KMS／Secret Manager、Vault 系、外部シークレットの連携 Operator（製品の成熟度は未調査） |
 | **脆弱性・設定スキャン** | CI とクラスタで継続的に検査 | 検出を放置（件数だけ増える） | Kubescape（Incubating） |
 | **ID・認可基盤** | SSO、きめ細かな認可（ReBAC）を集約 | 認可を各サービスにハードコード | Keycloak（Incubating）、OpenFGA（Incubating） |
 | **証明書自動化** | 証明書の発行・更新を自動化 | 手動更新（期限切れ事故） | cert-manager（Graduated） |
@@ -58,19 +68,34 @@ title: "セキュリティパターン"
 
 分離を強めるほど、コストと運用負荷が増えます。**脅威モデルから逆算**して選びます。
 
-### 4. AI エージェントのセキュリティ（新領域）
+#### テナントの切り方（SaaS の場合）
 
-エージェントはファイル・ネットワーク・認証情報に触れるため、**最小権限と隔離**が前提になります。CNCF では 2026-11 に OpenShell（実行時の統制）と Agent Substrate（ゼロトラスト実行基盤）が新規 Sandbox になりました <span class="badge badge-1">一次</span>。成熟前の領域なので、仕様の変化を前提に採用します。
+| モデル | 構成 | 利点 | 欠点 |
+|---|---|---|---|
+| プール | 全テナントで共有（行にテナント ID） | 低コスト、運用が単純 | 隣人影響、データ漏えいのリスク、テナント別の復元が困難 |
+| ブリッジ | アプリは共有、DB・スキーマはテナント別 | 中間 | スキーマ数が増えると運用が重い |
+| サイロ | テナントごとに名前空間・クラスタ・DB を分離 | 分離が強い、個別 SLA が可能 | コスト・運用が大きい |
+
+- **ティア別**: 一般の顧客はプール、規制・大口の顧客はサイロ、のように**契約ティアで使い分け**る。
+- **公平性**: ResourceQuota・LimitRange・優先度・レートリミットで、隣人影響（noisy neighbor）を抑える。
+- **データ**: テナント ID の扱いを、コード規約・DB の行レベル制御・テストで多重に守り、テナント単位のバックアップ・削除（解約時）の手順を決める。
+- 名前空間分離だけではカーネルを共有する。信頼できないコードを動かすなら「中」以上を選ぶ。
+
+
+### 4. シークレットの扱い（原則）
+
+1. **置き場**: 実体は外部の金庫（クラウドのシークレット管理か Vault 系）に置き、K8s には参照だけを置く。Git に置く場合は暗号化したものだけにする。
+2. **注入**: 環境変数よりボリュームマウントを優先する（ログ・クラッシュダンプへの漏えいを避ける）。
+3. **ローテーション**: 手動更新を前提にしない。期限と更新手順を決め、更新時にアプリが再読込できるようにする。
+4. **保存時暗号化**: etcd の暗号化（KMS 連携）を有効にし、etcd のバックアップも同じ扱いにする。
+5. **クラウド資格情報**: 長期キーを Pod に渡さず、ワークロード ID（OIDC 連携）で短期トークンを得る。
+6. **漏えい時**: 失効 → 再発行 → 影響範囲の調査の手順を、事前に決めておく。
+
+### 5. AI エージェントのセキュリティ（新領域）
+
+エージェントはファイル・ネットワーク・認証情報に触れるため、**最小権限と隔離**が前提になります。CNCF では OpenShell（実行時の統制）と Agent Substrate（ゼロトラスト実行基盤）が 2026-09 に Sandbox へ受理されました（発表は 2026-11-10） <span class="badge badge-1">一次</span>。成熟前の領域なので、仕様の変化を前提に採用します。
 
 <figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-agent.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-agent.svg" alt="AI エージェントのセキュリティ" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-agent-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-agent-dark.svg" alt="AI エージェントのセキュリティ" /></a></figure>
-
-## 導入順の目安
-
-1. **基礎**: RBAC の最小化、NetworkPolicy、Pod Security の基準適用
-2. **ポリシー**: Admission 制御（Kyverno か OPA）
-3. **供給網**: 署名・SBOM → 検証の強制
-4. **実行時**: 検知（Falco）と対応手順
-5. **高度**: ワークロード ID、機密コンピューティング
 
 ## 最近の動き（事実）
 
@@ -96,16 +121,18 @@ title: "セキュリティパターン"
 
 | 予想 | 根拠 | 外れる条件 |
 |---|---|---|
-| **PQC への対応が、署名・証明書基盤の要件に入ってくる** <span class="badge badge-4">予想</span> | Sigstore がタイムラインを前倒し、FISC 第14版の改訂主題に PQC、K8s v1.38 で証明書署名要求の ML-DSA（耐量子署名）向け feature gate が既定で有効（リリースブログ） | 標準化団体の移行時期が後ろ倒しになった場合 |
+| **PQC への対応が、署名・証明書基盤の要件に入ってくる** <span class="badge badge-4">予想</span> | Sigstore がタイムラインを前倒し、FISC 第14版の改訂主題に PQC（[規制・コンプライアンス](/cloudnative-notes/regulation/)）、K8s v1.38 で証明書署名要求の ML-DSA（耐量子署名）向け feature gate が既定で有効（リリースブログ） | 標準化団体の移行時期が後ろ倒しになった場合 |
 | **Admission は組み込みの機能へ寄る。複雑なポリシーは Kyverno・OPA が残る** <span class="badge badge-4">予想</span> | MutatingAdmissionPolicy の GA、マニフェスト型の Beta と、標準機能が毎リリース増えている。一方 Kyverno は 2026年に Graduated | 標準機能の表現力が不足したまま止まった場合 |
 | **エージェント隔離は 2027年も仕様が流動的** <span class="badge badge-4">予想</span> | 関連プロジェクトがすべて Sandbox（受理は 2026-09）で、実績が浅い | 複数のプロジェクトが Incubating に進んだ場合 |
 
-:::note[事実と予想の区別]
-「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
-:::
+事実と予想の区別は [このサイトについて](/cloudnative-notes/about/) を参照してください。
 
 ## 限界
 
 - 規制要件（個人情報保護法・PCI DSS・業界基準など）への適合は本ページでは扱いません。論点とパターンの対応は [規制・コンプライアンスの整理](/cloudnative-notes/regulation/) を参照してください。
 - **Sigstore は OpenSSF の Graduated**（2024-03-20）、**SLSA は OpenSSF の仕様で、v1.0 が 2023-04-19 公開、現行ページは v1.2** <span class="badge badge-1">一次</span>。いずれも CNCF 外ですが、署名・来歴の中核として併用されます。
 - **Trivy は Aqua Security のオープンソース**（CNCF プロジェクトではない）。Harbor の既定スキャナーです <span class="badge badge-2">二次</span>。
+
+## 関連ページ
+
+[パターン早見表](/cloudnative-notes/patterns/)・[配信・運用](/cloudnative-notes/operations/)・[AI 基盤（エージェント隔離）](/cloudnative-notes/ai/)・[規制・コンプライアンス](/cloudnative-notes/regulation/)・[CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)

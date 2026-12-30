@@ -1,0 +1,62 @@
+---
+title: クラウドネイティブ ノート
+description: クラウドネイティブの最先端動向と、アーキテクチャパターンの選び方を、確度つきでまとめた調査ノート
+template: splash
+hero:
+  title: クラウドネイティブ ノート
+  tagline: 最先端動向の「事実」と、設計の「見立て」と、今後の「予想」を、混ぜずに読む。
+  image:
+    file: ../../assets/hero.svg
+  actions:
+    - text: 課題から探す
+      link: /cloudnative-notes/which/
+      icon: right-arrow
+    - text: 最先端動向を見る
+      link: /cloudnative-notes/trends/
+      variant: minimal
+---
+
+<div class="stats">
+  <div class="stat"><span class="num">v1.38</span><span class="lbl">Kubernetes の最新版（2026-12-16）</span></div>
+  <div class="stat"><span class="num">241</span><span class="lbl">CNCF の現役プロジェクト（Graduated 41・Incubating 38・Sandbox 162）</span></div>
+  <div class="stat"><span class="num">40</span><span class="lbl">Kubernetes AI Conformance の認定プラットフォーム</span></div>
+  <div class="stat"><span class="num">82%</span><span class="lbl">コンテナ利用者のうち K8s を本番運用（CNCF 年次調査 2025）</span></div>
+</div>
+
+確認日は **2026-12-31** です。数字・版・日付は公式ページで確認したものに「一次」を付け、確認できなかったものは「未確認」と書いています。設計の「使う／避ける」は一般的な知見に基づく見立てで、「予想」は根拠と外れる条件を併記しています（[このサイトについて](/cloudnative-notes/about/)）。
+
+<h2 class="section-title">目的から入る</h2>
+<p class="section-lead">いま知りたいこと、決めたいことに近い入口を選んでください。</p>
+
+<div class="cards cards-4">
+  <a class="card-link" href="/cloudnative-notes/which/"><span class="tag">設計・選定</span><span class="t">課題から探す</span><span class="d">困りごとから、基本方針・向かない条件・読むページを引ける索引。</span></a>
+  <a class="card-link" href="/cloudnative-notes/trends/"><span class="tag">最新の状況</span><span class="t">動向と数字</span><span class="d">CNCF 年次調査、領域別の動き、今後の動き（事実と予想）。</span></a>
+  <a class="card-link" href="/cloudnative-notes/checklist/"><span class="tag">進め方</span><span class="t">採用前チェックリスト</span><span class="d">要件・成熟度・運用・セキュリティ・設計・組織の確認項目。</span></a>
+  <a class="card-link" href="/cloudnative-notes/roadmap/"><span class="tag">進め方</span><span class="t">導入ロードマップ</span><span class="d">段階 0〜4 の目標・やること・終了条件。</span></a>
+</div>
+
+<h2 class="section-title">パターン</h2>
+<p class="section-lead">使う／避ける、構成図、最近の動き、今後の動きを、領域別に。</p>
+
+<div class="cards">
+  <a class="card-link" href="/cloudnative-notes/patterns/"><span class="tag">アーキテクチャ</span><span class="t">パターン早見表</span><span class="d">モノリス・マイクロサービス・キュー・CQRS・Saga など。非機能要件から選ぶ表つき。</span></a>
+  <a class="card-link" href="/cloudnative-notes/security/"><span class="tag">セキュリティ</span><span class="t">セキュリティ</span><span class="d">ポリシー、ワークロード ID、供給網、シークレット、テナント分離、エージェント隔離。</span></a>
+  <a class="card-link" href="/cloudnative-notes/data/"><span class="tag">データ</span><span class="t">データ基盤</span><span class="d">DB Operator、DR と RPO/RTO、スキーマ変更、ストリーミング、ベクトル DB。</span></a>
+  <a class="card-link" href="/cloudnative-notes/ai/"><span class="tag">AI</span><span class="t">AI 基盤</span><span class="d">推論サービング、GPU スケジューリング、バッチ学習、エージェント基盤。</span></a>
+  <a class="card-link" href="/cloudnative-notes/operations/"><span class="tag">運用</span><span class="t">配信・運用</span><span class="d">GitOps、Gateway API への移行、SLO、アップグレード、テスト、FinOps。</span></a>
+  <a class="card-link" href="/cloudnative-notes/regulation/"><span class="tag">規制</span><span class="t">規制・コンプライアンス</span><span class="d">個人情報保護法・PCI DSS・DORA の確認結果と、論点とパターンの対応表。</span></a>
+</div>
+
+<h2 class="section-title">最先端動向</h2>
+<p class="section-lead">バージョン・日程・CNCF プロジェクトの成熟度を、確認日つきで。</p>
+
+<div class="cards cards-4">
+  <a class="card-link" href="/cloudnative-notes/versions/"><span class="tag">版・日程</span><span class="t">バージョンと日程</span><span class="d">Kubernetes の版と EOL、主要ソフトの現行版、KubeCon の日程。</span></a>
+  <a class="card-link" href="/cloudnative-notes/cncf-projects/"><span class="tag">CNCF</span><span class="t">CNCF プロジェクト一覧</span><span class="d">Graduated・Incubating を用途別に整理。2026年の成熟度の変化。</span></a>
+  <a class="card-link" href="/cloudnative-notes/cncf-all/"><span class="tag">CNCF</span><span class="t">CNCF 全プロジェクト一覧</span><span class="d">Sandbox・Archived を含む全件（公式ページから生成）。</span></a>
+  <a class="card-link" href="/cloudnative-notes/wasm-ebpf/"><span class="tag">技術</span><span class="t">Wasm と eBPF</span><span class="d">wasmCloud・SpinKube・WASI、Cilium・Falco の現在地と判断。</span></a>
+</div>
+
+<h2 class="section-title">確度バッジ</h2>
+
+<span class="badge badge-1">一次</span> 公式発表・公式ページで確認　<span class="badge badge-2">二次</span> 報道・第三者で確認　<span class="badge badge-3">未確認</span> 公式情報では確認できていない　<span class="badge badge-4">予想</span> 過去の傾向からの見立て（事実ではない）

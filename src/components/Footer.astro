@@ -1,0 +1,10 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default {...Astro.props}><slot /></Default>
+<div class="site-note">
+  <strong>このサイトについて</strong>　公開情報の調査ノートです。数字・版・日付は各ページの確認日時点で、
+  <a href="/cloudnative-notes/about/">確度バッジ・更新方針</a>に従って表示しています。
+  「予想」は事実ではなく、採用や調達の判断は必ず公式情報で再確認してください。
+</div>

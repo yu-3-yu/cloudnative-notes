@@ -8,6 +8,7 @@ title: "CNCF プロジェクト一覧"
 - 成熟度は公式ページの記載（<span class="badge badge-1">一次</span>）。**用途別の分類は本サイトの見立て**で、CNCF の公式分類（Landscape）とは異なります。
 - 公式ページを数えた件数は、Graduated **41**・Incubating **38**・Sandbox **162**・Archived **28**（ページ自体は合計を表示していません）。**このページの用途別表は Graduated と Incubating の全 79 件を網羅**しています（公式一覧と照合済み）。Sandbox は [全プロジェクト一覧](/cloudnative-notes/cncf-all/) で網羅しています。
 - CNCF の 2026-11-10 の発表は「231 プロジェクト」ですが、公式ページを数えると現役 241 件（41+38+162）で**一致しません**。Landscape のデータ（`landscape.cncf.io` の full.json）でも成熟度を持つ項目は 241 件で、すべて受理日が 2026-11-10 以前です。つまり**発表後に増えたのではなく、発表の数え方が違う**と読めますが、発表は数え方を定義しておらず、原因は特定できていません。
+- **Sandbox は、小さく試す段階**です。本番の中核に据える前に、保守体制と活動状況を確認してください。Archived（終了）は [全プロジェクト一覧](/cloudnative-notes/cncf-all/) にあります。
 - 成熟度はプロジェクトの「完成度」ではなく、ガバナンス・採用実績・セキュリティ監査などの審査段階です。**成熟度が高い＝自社に合う、ではありません。**
 :::
 
@@ -37,30 +38,32 @@ Confidential Containers はセキュリティと実行基盤の両方に関係�
 
 | 日付 | 変化 | 確度 |
 |---|---|---|
+| 2026-03-12 | llm-d が Sandbox として受理（公式一覧の受理日） | <span class="badge badge-1">一次</span> |
 | 2026-03-13 | Tekton が Incubating として受理 | <span class="badge badge-1">一次</span> |
 | 2026-03-24 | Kyverno が Graduated | <span class="badge badge-1">一次</span> |
-| 2026-03-12 | llm-d が Sandbox として受理（公式一覧の受理日。以前のこのサイトは 03-24 と記載していましたが、一覧の表記に合わせました） | <span class="badge badge-1">一次</span> |
 | 2026-05-21 | OpenTelemetry が Graduated | <span class="badge badge-1">一次</span> |
 | 2026-08 | Cloud Native Buildpacks が Graduated（発表 08-11）、Kubeflow が Graduated（発表 08-17） | <span class="badge badge-1">一次</span> |
 | 2026-09-07 | Karmada が Graduated | <span class="badge badge-1">一次</span> |
+| 2026-09-26〜28 | OpenShell（09-26）・Agent Substrate・gVisor・OpenRL（いずれも 09-28）が Sandbox に受理。2026-11-10 の発表で公表 | <span class="badge badge-1">一次</span> |
 | 2026-11-02 | NATS が Graduated | <span class="badge badge-1">一次</span> |
 | 2026-11-10 | KubeVirt が Graduated、CloudNativePG・k8gb・Meshery・Open Cluster Management・HAMi が Incubating へ | <span class="badge badge-1">一次</span> |
-| 2026-09-26〜28 | OpenShell（09-26）・Agent Substrate・gVisor・OpenRL（いずれも 09-28）が Sandbox に受理。2026-11-10 の発表で公表 | <span class="badge badge-1">一次</span> |
 
-:::note[卒業日の確認結果（2026-12-30 追加調査）]
+:::note[卒業日の確認結果]
 - **Karmada**: CNCF 発表は 2026-09-07 付け（KubeCon China・上海で発表。報道は 09-08 とするものもあり、日付に1日の揺れ）<span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/09/07/cloud-native-computing-foundation-announces-karmada-graduation/)）
 - **KubeVirt**: 2026-11-10（KubeCon NA）。Sandbox 受理 2019-09、Incubating 2022-04 を経て卒業 <span class="badge badge-1">一次</span>（[CNCF 発表](https://www.cncf.io/announcements/2026/11/10/cloud-native-computing-foundation-announces-kubevirt-graduation/)）
 - **NATS**: **2026-11-02 に Graduated**（2018-03-15 に Incubating として受理）<span class="badge badge-1">一次</span>（[CNCF プロジェクトページ](https://www.cncf.io/projects/nats/)）。個別の卒業発表記事は見つかっていません
 - **Cloud Native Buildpacks**: 発表 2026-08-11 <span class="badge badge-1">一次</span>
 :::
 
-## CNCF の外にあるが重要なもの（追加調査の結果）
+## CNCF の外にあるが重要なもの
+
+以下は CNCF の成熟度（Sandbox／Incubating／Graduated）が付かない技術です。**成熟度の表記がないことは、品質の高低を意味しません。**
 
 | 領域 | 技術 | 位置づけ | 確度 |
 |---|---|---|---|
 | 署名・来歴 | **Sigstore** | **OpenSSF の Graduated プロジェクト**（OpenSSF ブログ 2024-03-20）。CNCF ではない | <span class="badge badge-1">一次</span>（[OpenSSF/Sigstore](https://blog.sigstore.dev/sigstore-openssf-graduation/)） |
 | 署名・来歴 | **SLSA** | OpenSSF の仕様。**v1.0 は 2023-04-19 公開**。slsa.dev の仕様ページは **v1.2（Approved）**、前版は v1.1。v1.1・v1.2 の公開日はページに記載なし | <span class="badge badge-1">一次</span>（[slsa.dev](https://slsa.dev/spec/)、[v1.0 発表](https://www.linuxfoundation.org/press/openssf-announces-slsa-version-1.0-release)） |
-| スキャナー | **Trivy** | **Aqua Security のオープンソース**で CNCF プロジェクトではない。Harbor の既定スキャナーとして統合 | <span class="badge badge-2">二次</span>（[Aqua](https://www.aquasec.com/news/aqua-security-more-platforms-add-trivy-container-scanning-tool/)） |
+| スキャナー | **Trivy** | **Aqua Security のオープンソース**で CNCF プロジェクトではない。Harbor の既定スキャナーとして統合。サプライチェーンに関わるツールなので、利用時は Aqua の公式のセキュリティ告知を直接確認する | <span class="badge badge-2">二次</span>（[Aqua](https://www.aquasec.com/news/aqua-security-more-platforms-add-trivy-container-scanning-tool/)） |
 | 推論エンジン | **vLLM** | **PyTorch Foundation のホスト プロジェクト**（2025-05-07 発表。2024-07 に UC Berkeley が Linux Foundation へ寄贈）。CNCF ではない | <span class="badge badge-1">一次</span>（[PyTorch Foundation](https://pytorch.org/blog/pytorch-foundation-welcomes-vllm/)） |
 | ジョブキュー | **Kueue** | **Kubernetes SIG Apps のサブプロジェクト**で、WG Batch の下で開発。CNCF 個別プロジェクトではない | <span class="badge badge-1">一次</span>（[Kueue 公式](https://kueue.sigs.k8s.io/)） |
 | ノード自動調整 | **Karpenter** | AWS が 2021 年に開発し、ベンダー中立のコアを 2023 年に SIG Autoscaling へ移管、2024 年に 1.0。CNCF 個別プロジェクトではない | <span class="badge badge-2">二次</span> |
@@ -69,10 +72,6 @@ Confidential Containers はセキュリティと実行基盤の両方に関係�
 | サンドボックス | **gVisor・OpenRL・Agent Substrate** | CNCF Sandbox に受理（いずれも 2026-09-28、公式一覧）。Google が寄贈したとの情報は報道ベース。OpenRL はセルフホスト型の強化学習ポストトレーニング基盤 | <span class="badge badge-1">一次</span>（受理日）／<span class="badge badge-2">二次</span>（寄贈元） |
 | エージェント接続 | **MCP（Model Context Protocol）** | **Agentic AI Foundation（Linux Foundation 傘下）**へ寄贈（2025-12-09）。CNCF ではない | <span class="badge badge-1">一次</span>（[Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation)） |
 | 段階的デリバリー | **Flagger** | **Flux ファミリーの一部**（リポジトリは fluxcd 組織、公式ドキュメントに「part of Flux family of GitOps tools」）。カナリア・A/B・ブルーグリーンを実装。CNCF 上の位置づけは **Flux の一部として扱う**（Flux は Graduated）。ドキュメントは「CNCF project」、GitHub README は「graduated project」と書き、表現が揺れる | <span class="badge badge-1">一次</span>（[Flagger 公式](https://fluxcd.io/flagger/)、[GitHub](https://github.com/fluxcd/flagger)） |
-
-:::caution[Trivy に関する報道（単一の情報源）]
-検索結果の1件に、2026年2〜3月に Trivy が2回の攻撃を受けたとする記述がありました。**一次情報では未確認**です。サプライチェーンに関わるツールなので、利用中なら Aqua 公式のセキュリティ告知を直接確認してください <span class="badge badge-3">未確認</span>。
-:::
 
 ## 今後の動き
 
@@ -84,15 +83,11 @@ CNCF の成熟度変更の**日付つきの予定は、公式ページに載っ�
 
 ### 予想（過去の傾向からの見立て）
 
-| 予想 | 根拠 | 外れる条件 |
-|---|---|---|
-| **2027年の Graduated は 1 桁前後。AI・可観測性・プラットフォーム領域が中心** <span class="badge badge-4">予想</span> | 2026年の 7 件（Kyverno・OpenTelemetry・Buildpacks・Kubeflow・Karmada・NATS・KubeVirt）が、セキュリティ・可観測性・AI・基盤に分かれる。**1 年分の実績だけで根拠は弱い** | 審査基準・応募状況の変化 |
-| **Graduated まで、Incubating で数年かかる** <span class="badge badge-4">予想</span> | KubeVirt は Incubating（2022-04）から 4 年半、NATS は 8 年超 | 2 例の観察で、一般則ではない |
-| **Sandbox は年 20〜30 件規模で、AI・エージェント関連の比率が高い状態が続く** <span class="badge badge-4">予想</span> | 公式一覧の受理件数は 2023年 23、2024年 26、2025年 32、2026年 24 | 審査基準の変化 |
+CNCF 全体の成熟度の見通し（Graduated の件数、Sandbox の受理ペースなど）は、[動向と数字](/cloudnative-notes/trends/) の「今後の動き」にまとめています。
 
-:::note[事実と予想の区別]
-「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
-:::
+## 関連ページ
+
+用途別の使い分けは、[セキュリティ](/cloudnative-notes/security/)・[データ基盤](/cloudnative-notes/data/)・[AI 基盤](/cloudnative-notes/ai/)・[配信・運用](/cloudnative-notes/operations/)・[アーキテクチャパターン](/cloudnative-notes/patterns/) を参照してください。
 
 ## 出典
 
