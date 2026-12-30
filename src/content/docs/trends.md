@@ -2,10 +2,10 @@
 title: "最先端動向"
 ---
 
-Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を中心にまとめます。確認日は **2026-12-30** です。
+Kubernetes と CNCF 周辺の**事実の一覧**です（バージョン・数字・日程）。領域ごとの動きと今後の見通しは、各パターンのページに置いています。確認日は **2026-12-31** です。
 
 :::note[確度バッジの意味]
-<span class="badge badge-1">一次</span> CNCF・Kubernetes・各プロジェクトの公式発表／公式ページで確認　<span class="badge badge-2">二次</span> 報道・第三者ブログで確認　<span class="badge badge-3">未確認</span> 公式情報では確認できていない（要検証）
+<span class="badge badge-1">一次</span> CNCF・Kubernetes・各プロジェクトの公式発表／公式ページで確認　<span class="badge badge-2">二次</span> 報道・第三者ブログで確認　<span class="badge badge-3">未確認</span> 公式情報では確認できていない（要検証）　<span class="badge badge-4">予想</span> 過去の傾向からの本サイトの見立て（**事実ではありません**）
 :::
 
 ## 数字で見る現在地
@@ -30,11 +30,22 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 <figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/overview.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/overview.svg" alt="クラウドネイティブの全体像" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/overview-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/overview-dark.svg" alt="クラウドネイティブの全体像" /></a></figure>
 
-詳細は各ページにあります。[CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)・[セキュリティ](/cloudnative-notes/security/)・[データ基盤](/cloudnative-notes/data/)・[AI 基盤](/cloudnative-notes/ai/)・[配信・運用](/cloudnative-notes/operations/)・[アーキテクチャパターン早見表](/cloudnative-notes/patterns/)。
+## 領域別の動き
 
-## 主要テーマ
+領域ごとの「最近の動き」と「今後の動き（事実と予想）」は、次のページにあります。
 
-### 1. Kubernetes の現在のバージョン
+| 領域 | 直近の主な動き（要点） | 詳細 |
+|---|---|---|
+| AI 基盤 | Kubeflow が Graduated、DRA の周辺機能が Stable 化、AI Conformance が 40 プラットフォーム | [AI 基盤](/cloudnative-notes/ai/) |
+| セキュリティ | Kyverno が Graduated、MutatingAdmissionPolicy が GA、エージェント隔離の新規 Sandbox | [セキュリティ](/cloudnative-notes/security/) |
+| データ基盤 | CloudNativePG が Incubating、NATS が Graduated | [データ基盤](/cloudnative-notes/data/) |
+| 配信・運用 | OpenTelemetry が Graduated、ingress-nginx 退役と Gateway API、KubeVirt・Karmada が Graduated | [配信・運用](/cloudnative-notes/operations/) |
+| アーキテクチャ | Istio ambient の中核が Stable、メッシュの無サイドカー化 | [アーキテクチャパターン早見表](/cloudnative-notes/patterns/) |
+| Wasm・eBPF | WASI 0.3 が Stable、Docker Desktop の Wasm 機能は非推奨 | [Wasm と eBPF](/cloudnative-notes/wasm-ebpf/) |
+| 規制 | 個人情報保護法の改正、FISC 第14版 | [規制・コンプライアンスの整理](/cloudnative-notes/regulation/) |
+| CNCF の成熟度の変化 | 2026年に 7 プロジェクトが Graduated | [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)、[全プロジェクト一覧](/cloudnative-notes/cncf-all/) |
+
+## Kubernetes の現在のバージョン
 
 - **最新は v1.38「The Lotus of the Heart」（2026-12-16 公開）**。公式リリースページの最新パッチは 1.38.0、1.37.4、1.36.8、1.35.12（いずれも 2026-12-08 時点のパッチ。1.38.0 のみ 12-16）<span class="badge badge-1">一次</span>（[リリース情報](https://kubernetes.io/releases/)、[v1.38 リリースブログ](https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/)）。
 - リリースは年3回。直近は v1.36（2026-04-22）、**v1.37「Garhwal」（2026-08-26）**、v1.38（2026-12-16）。公式ページは保守対象を「直近3つのマイナー（1.38・1.37・1.36）」と記載し、1.35 は 2026-12-28 から maintenance mode（EOL は 2027-02-28）です。
@@ -61,62 +72,7 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 - 1.38 の削除: `metrics.k8s.io/v1alpha1`・`apidiscovery.k8s.io/v2beta1`。`DynamicResourceAllocation` などいくつかの feature gate も削除（機能は残る）<span class="badge badge-2">二次</span>。**v1.38 のブログ本文は取得できず、要約でしか確認できていません**（版や項目は導入前に公式ブログの本文で確認してください）。
 - サポート期間内（直近3世代）に収める運用計画が必要です。マネージド K8s は提供版が遅れるため、**利用中のサービスがどの版まで対応しているか**も確認します。
 
-### 2. AI ワークロードの K8s 化
-
-| 事実 | 確度 |
-|---|---|
-| **Dynamic Resource Allocation（DRA）は v1.34 で GA**（リリース告知）。その後 v1.37・v1.38 でも DRA の周辺機能が Stable 化（分割可能デバイス、消費可能容量など）し、v1.38 で `DynamicResourceAllocation` の feature gate が削除された（機能は残る）。版ごとの差は利用版の公式ドキュメントで確認 | <span class="badge badge-1">一次</span>（[v1.34 DRA ブログ](https://kubernetes.io/blog/2025/09/01/kubernetes-v1-34-dra-updates/)） |
-| **Certified Kubernetes AI Conformance Program** は 2025-11 の KubeCon NA で開始。2026-03 に認定数がほぼ倍増、エージェント型ワークロードも検証対象に拡張。2026-11 時点で 40 プラットフォーム。要件のチェックリストは **v1.37 版が最新**（`cncf/k8s-ai-conformance`）で、v1.37 から自動テストによる検証が加わる | <span class="badge badge-1">一次</span>（[開始発表](https://www.cncf.io/announcements/2025/11/11/cncf-launches-certified-kubernetes-ai-conformance-program-to-standardize-ai-workloads-on-kubernetes/)） |
-| **Kubeflow が Graduated**（2026-08-17 発表） | <span class="badge badge-1">一次</span> |
-| **KServe は Incubating**（2025-09-29 受理） | <span class="badge badge-1">一次</span> |
-| **llm-d** は Sandbox として 2026-03-24 に受理、1.0 リリース済み（2026-11 時点） | <span class="badge badge-1">一次</span> |
-| **HAMi**（異種アクセラレータの共有・スケジューリング）が Incubating へ | <span class="badge badge-1">一次</span> |
-| 新規 Sandbox: **OpenShell**（NVIDIA 主導、エージェントのランタイム統制）、**Agent Substrate**（エージェントのゼロトラスト実行基盤） | <span class="badge badge-1">一次</span> |
-| 2027 年に新資格 **KAIA**・**CKIE**（推論エンジニア）を計画 | <span class="badge badge-1">一次</span> |
-
-詳細は [AI 基盤](/cloudnative-notes/ai/)。
-
-### 3. ネットワーク入口: Ingress から Gateway API へ
-
-- **ingress-nginx は 2026年3月に退役**。以後リリース・バグ修正・セキュリティ更新なし。既存の導入は動くが、Kubernetes Steering・Security Response 委員会が継続利用の危険を声明で警告 <span class="badge badge-1">一次</span>（[退役告知](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)、[2026-01 声明](https://www.kubernetes.io/blog/2026/01/29/ingress-nginx-statement/)）。
-- 後継は **Gateway API**（最新は **v1.7.1**、2026-12-18 時点。v1.6 で TCPRoute・UDPRoute が Standard へ）<span class="badge badge-1">一次</span>（[Gateway API](https://gateway-api.sigs.k8s.io/)、[v1.6 ブログ](https://kubernetes.io/blog/2026/08/03/gateway-api-v1-6-release/)）。移行支援として **ingress2gateway**（1.0 は 2026-03-20、最新 v1.2.0 は ingress-nginx のアノテーション対応を含む）と公式の移行ガイドがあります（[1.0 発表](https://kubernetes.io/blog/2026/03/20/ingress2gateway-1-0-release/)、[ingress-nginx 利用者向けガイド](https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress-nginx/)）。ただしドロップイン置換ではなく、`nginx.ingress.kubernetes.io` アノテーションの大半は新コントローラーで動かない。**移行は実作業になる**。
-- 注意: これは**コミュニティ版 ingress-nginx** の話で、F5/NGINX の商用・OSS 製品とは別物。
-
-### 4. サービスメッシュとネットワーク
-
-- **Istio ambient mode は v1.24 で GA**（2024-11）。ztunnel・waypoint・API が Stable <span class="badge badge-1">一次</span>（[Istio 公式](https://istio.io/latest/blog/2024/ambient-reaches-ga/)）。サイドカー無しで mTLS を提供。
-- **Cilium・Istio・Linkerd・Envoy はいずれも Graduated** <span class="badge badge-1">一次</span>（[CNCF プロジェクト](https://www.cncf.io/projects/)）。
-- Istio の機能成熟度表（istio.io）では、ambient の **ztunnel・waypoint の中核は Stable**、**マルチネットワークのマルチクラスタは Beta** です <span class="badge badge-1">一次</span>（[Feature Status](https://istio.io/latest/docs/releases/feature-stages/)。表は要約経由で確認）。マルチクラスタで ambient を使う場合は Beta である点に注意。
-- eBPF・Wasm の動向は [Wasm と eBPF](/cloudnative-notes/wasm-ebpf/) にまとめました。
-
-### 5. 可観測性: OpenTelemetry が Graduated
-
-- **OpenTelemetry は 2026-05-21 に Graduated**。CNCF 内で Kubernetes に次ぐ活発さ（velocity 2位）と発表 <span class="badge badge-1">一次</span>（[発表](https://www.cncf.io/announcements/2026/05/21/cloud-native-computing-foundation-announces-opentelemetrys-graduation/)）。
-- 計装は OTel、保存・可視化（Prometheus・Jaeger・Thanos・Cortex・Grafana 系）は差し替え可能にする設計が定石。
-
-### 6. セキュリティ
-
-- **Kyverno が 2026-03-24 に Graduated**（Falco は 2024-02-29、SPIFFE/SPIRE は 2022-09-20）<span class="badge badge-1">一次</span>。
-- Admission 制御は **MutatingAdmissionPolicy（v1.36 GA）** と **Kyverno/OPA** の棲み分けを検討。
-- 詳細は [セキュリティ](/cloudnative-notes/security/)。
-
-### 7. データ基盤
-
-- **CloudNativePG が 2026-11 に Incubating へ**（2025-01 に Sandbox 受理）<span class="badge badge-1">一次</span>。Strimzi（Kafka）は Incubating、Vitess・TiKV・Rook・NATS は Graduated。
-- 詳細は [データ基盤](/cloudnative-notes/data/)。
-
-### 8. 仮想化・マルチクラスタ・エッジ
-
-- **KubeVirt（VM を K8s で動かす）・Karmada（マルチクラスタ）・NATS・Cloud Native Buildpacks が Graduated**（2026年）<span class="badge badge-1">一次</span>。
-- Open Cluster Management・k8gb・Meshery が Incubating へ <span class="badge badge-1">一次</span>。
-
-### 9. プラットフォームエンジニアリング・GitOps・コスト
-
-- **Backstage・OpenCost・Operator Framework・KubeVela・Tekton は Incubating**、**Argo・Flux・Crossplane・KEDA・Knative・Dapr は Graduated** <span class="badge badge-1">一次</span>。
-- Karpenter は Kubernetes SIG Autoscaling 側、Trivy は Aqua Security のオープンソースで、CNCF 個別プロジェクトではありません <span class="badge badge-2">二次</span>。
-- 詳細は [配信・運用](/cloudnative-notes/operations/)。
-
-### 10. 主要ソフトウェアの現行版（2026-12 時点）
+## 主要ソフトウェアの現行版（2026-12 時点）
 
 各プロジェクトの公式サイト・GitHub のリリースページで確認した「Latest」表記です。GitHub のリリース日は年が表示されない場合があり、ページの更新情報から 2026 年と判断したものを含みます。
 
@@ -134,11 +90,27 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 <span class="badge badge-1">一次</span> 各プロジェクトの公式リリースページ。**採用時は必ず最新を再確認**してください。
 
-### 11. 日本企業の実務への含意（見立て）
+## 今後の動き（横断）
 
-- 基盤はマネージド K8s が既定。AI Conformance の認定プラットフォームかどうかが調達の判断材料になりうる。
-- 運用人材は、全チーム教育よりプラットフォームチームへの集約が現実的（調査でも最大の障壁は技術より文化変革）。
-- 規制業界は、署名・来歴・監査ログ・データ所在の説明責任が先に問われる。
+### 事実（公表済みの予定）
+
+| 項目 | 内容 | 確度 |
+|---|---|---|
+| Kubernetes 1.35 の EOL | 2027-02-28（2026-12-28 から maintenance mode） | <span class="badge badge-1">一次</span> |
+| Kubernetes 1.36 の EOL | 2027-06-28 | <span class="badge badge-1">一次</span> |
+| kube-proxy `ipvs` モード | v1.40 で既定無効、v1.43 で削除予定。kube-dns は v1.40 以降、新規パッケージを作らない見込み | <span class="badge badge-1">一次</span> |
+| ワークロード対応スケジューリング | v1.39 で GA を目標（専用ブログ） | <span class="badge badge-1">一次</span> |
+| Kubernetes 1.39 の日程 | 公式のリリースページには日付の記載なし | <span class="badge badge-1">一次</span> |
+| KubeCon + CloudNativeCon の開催 | 欧州 2027-03-15〜18、中国（複合）05-12〜13、日本 08-25〜26、インド（複合）09-09〜10、北米 11-08〜11 | <span class="badge badge-1">一次</span> |
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **Kubernetes 1.39 は 2027年4月前後に出る** <span class="badge badge-4">予想</span> | 直近の間隔は 1.36→1.37 が 126 日、1.37→1.38 が 112 日（平均 119 日）。1.38 の 2026-12-16 に足すと 2027-04-14 前後 | 公式のスケジュールが別日を示した場合 |
+| **2027年の Graduated は 1 桁前後** <span class="badge badge-4">予想</span> | 2026年は Kyverno・OpenTelemetry・Buildpacks・Kubeflow・Karmada・NATS・KubeVirt の 7 件。ただし**根拠は 1 年分だけ**で弱い | 審査の方針や応募の状況が変わった場合 |
+| **Graduated までの期間は数年単位で、短縮の傾向は見えない** <span class="badge badge-4">予想</span> | KubeVirt は Sandbox 2019-09 → Incubating 2022-04 → Graduated 2026-11、NATS は Incubating 2018-03 → Graduated 2026-11 | 2 例だけの観察で、一般則ではない |
+| **Sandbox への受理は年 20〜30 件規模が続く** <span class="badge badge-4">予想</span> | 公式の一覧の受理件数は 2023年 23、2024年 26、2025年 32、2026年 24（確認日時点）。AI・エージェント関連の比率が 2026年に増えて見える（名称からの判断） | 受理の審査基準が変わった場合 |
 
 ## 直近のイベント
 
@@ -152,6 +124,12 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 <span class="badge badge-1">一次</span> [Linux Foundation イベント](https://events.linuxfoundation.org/)。日本の開催ページは日程が 2027 年で、本文の一部に 2026 年とする記述が混在しています。中国・インドは単独の KubeCon ではなく複合イベントです。CNCF のイベントページ（4 件のみ掲載）には日本・中国・インドは載っていません。
 
+## 実務への含意（見立て）
+
+- 基盤はマネージド K8s が既定。AI Conformance の認定プラットフォームかどうかが調達の判断材料になりうる。
+- 運用人材は、全チーム教育よりプラットフォームチームへの集約が現実的（調査でも最大の障壁は技術より文化変革）。
+- 署名・来歴・監査ログ・データ所在の説明責任は、規制の有無にかかわらず先に問われやすい（[規制・コンプライアンスの整理](/cloudnative-notes/regulation/)）。
+
 ## 追う順番
 
 1. [CNCF プロジェクト一覧](https://www.cncf.io/projects/)（成熟度）と [CNCF Landscape](https://landscape.cncf.io/)
@@ -161,5 +139,6 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 ## 限界
 
-- 数字は確認日（2026-12-30）時点の公式ページの記載です。DRA の GA 版のように、一次情報間で表現が揺れる箇所は注記しました。
+- 数字は確認日（2026-12-31）時点の公式ページの記載です。**予想は事実ではなく、外れる条件を併記しています。**
+- v1.38 のブログ本文は取得できず、要約でしか確認できていません。
 - 製品名は例示で、推奨ではありません。

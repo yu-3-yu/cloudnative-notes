@@ -2,7 +2,7 @@
 title: "AI 基盤パターン"
 ---
 
-AI の学習・推論・エージェントを Kubernetes 上で動かすパターンです。事実は CNCF・Kubernetes 公式の記載（確認日 2026-12-30）に基づきます。
+AI の学習・推論・エージェントを Kubernetes 上で動かすパターンです。事実は CNCF・Kubernetes 公式の記載（確認日 2026-12-31）に基づきます。
 
 ## 現在地
 
@@ -57,6 +57,43 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 
 - **GPU の確保と利用率が、コストの大半**。スケジューリングより先に、需要予測と調達を確認する。
 - 毎日デプロイする組織が 7% という数字は、**運用成熟度（MLOps）が技術より先に課題になる**ことを示唆する（見立て）。
+
+## 最近の動き（事実）
+
+| 時期 | 内容 | 確度 |
+|---|---|---|
+| 2025-09-29 | KServe が Incubating として受理 | <span class="badge badge-1">一次</span> |
+| 2025-09（v1.34） | DRA（Dynamic Resource Allocation）が GA（リリース告知） | <span class="badge badge-1">一次</span> |
+| 2025-11 | Certified Kubernetes AI Conformance Program を開始。2026-03 に認定数がほぼ倍増し、エージェント型ワークロードも検証対象へ。2026-11 時点で 40 プラットフォーム | <span class="badge badge-1">一次</span> |
+| 2025-12-09 | MCP が Agentic AI Foundation（Linux Foundation 傘下）へ寄贈 | <span class="badge badge-1">一次</span> |
+| 2026-03 | llm-d が Sandbox に受理（公式一覧の受理日は 2026-03-12）。v1.0 は 2026-10-20、v1.1.0 は 2026-12-07 | <span class="badge badge-1">一次</span> |
+| 2026-08 | Kubeflow が Graduated（発表 08-17） | <span class="badge badge-1">一次</span> |
+| 2026-08〜12（v1.37・v1.38） | DRA の周辺機能（デバイス taint/toleration、分割可能デバイス、消費可能容量など）が Stable 化し、`DynamicResourceAllocation` の feature gate が削除（機能は残る）。Workload API・PodGroup は alpha（v1.36）→ Beta（v1.37）。v1.38 でも Beta で既定は無効 | <span class="badge badge-1">一次</span>（v1.38 は要約経由） |
+| 2026-09 | KubeRay が Sandbox に受理（09-28） | <span class="badge badge-1">一次</span> |
+| 2026-11-10 | HAMi が Incubating へ。OpenShell・Agent Substrate の Sandbox 受理を発表（受理日は 09-26・09-28） | <span class="badge badge-1">一次</span> |
+| 2026-11-21 | OpenTelemetry の GenAI 規約が別リポジトリへ移り v0.1.0 を公開（破壊的変更を含む） | <span class="badge badge-1">一次</span> |
+| 2026-12-08 | Kueue が Karpenter の CapacityBuffer と連携（どちらも alpha で feature gate が必要） | <span class="badge badge-1">一次</span> |
+
+## 今後の動き
+
+### 事実（公表済みの予定）
+
+- ワークロード対応スケジューリング（Workload・PodGroup API、ギャング・スケジューリング、プリエンプション）は **v1.39 での GA を目標**（v1.38 の専用ブログ）<span class="badge badge-1">一次</span>。
+- **2027年に新資格 KAIA・CKIE（推論エンジニア）を計画** <span class="badge badge-1">一次</span>。
+- AI Conformance のチェックリストは **v1.37 版が最新**。v1.38 版は確認できていません <span class="badge badge-1">一次</span>。
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **GPU の割り当ては DRA が標準になり、従来のデバイスプラグイン方式からの移行が進む** <span class="badge badge-4">予想</span> | GA（v1.34）の後も毎リリースで周辺機能が Stable 化し、v1.38 で feature gate まで削除された | GPU ベンダーのドライバー対応が遅れた場合 |
+| **ワークロード対応スケジューリングの GA は v1.39 か、1〜2 リリース遅れる** <span class="badge badge-4">予想</span> | alpha（v1.36）から Beta（v1.37）へは 1 リリースで進んだが、v1.37 から v1.38 は Beta のまま据え置かれた | v1.39 のリリースブログが GA を告知した場合 |
+| **AI・エージェント関連の Sandbox 受理が続く** <span class="badge badge-4">予想</span> | 2026年の Sandbox 受理 24 件に、KubeRay・llm-d・OpenShell・Agent Substrate・OpenRL など AI 関連が目立つ（名称からの判断） | 審査の方針が変わった場合 |
+| **OpenTelemetry の GenAI 規約は、安定版になるまで名称変更が続く** <span class="badge badge-4">予想</span> | v0.1.0 の時点で、トークン使用量メトリクスの名称変更など破壊的変更がある | 安定版の宣言が出た場合 |
+
+:::note[事実と予想の区別]
+「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
+:::
 
 ## 限界
 

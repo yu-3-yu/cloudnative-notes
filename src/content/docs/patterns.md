@@ -130,6 +130,33 @@ title: "アーキテクチャパターン早見表"
 | 参照が圧倒的に多い画面 | CQRS（読み取りのみ別 DB） | 書き込み側は変えず、読み取りだけ最適化 |
 | 基幹の段階刷新 | ストラングラーフィグ + 腐敗防止層 | 止めずに置換、新旧モデルの汚染を防ぐ |
 
+## 最近の動き（事実）
+
+| 時期 | 内容 | 確度 |
+|---|---|---|
+| 2024-11 | Istio ambient mode が v1.24 で GA（サイドカー無しで mTLS） | <span class="badge badge-1">一次</span>（[Istio 公式](https://istio.io/latest/blog/2024/ambient-reaches-ga/)） |
+| 2026-12 | Istio の機能成熟度表で、ambient の ztunnel・waypoint の中核は **Stable**、マルチネットワークのマルチクラスタは **Beta**。Istio の最新は 1.32.2（12-17） | <span class="badge badge-1">一次</span>（[Feature Status](https://istio.io/latest/docs/releases/feature-stages/)。表は要約経由で確認） |
+| 2026-12 | Cilium の ztunnel による透過暗号化・Mutual Authentication は Beta | <span class="badge badge-1">一次</span> |
+| 2026-12（v1.38） | Pod レベルのリソース指定とインプレース再サイズが Stable（コンテナの再作成なしにリソースを調整） | <span class="badge badge-1">一次</span>（要約経由） |
+| 2026 | Cilium・Istio・Linkerd・Envoy はいずれも Graduated | <span class="badge badge-1">一次</span> |
+
+## 今後の動き
+
+### 事実（公表済みの予定）
+
+アーキテクチャパターン自体に、日付つきの公式な予定はありません。基盤側の予定（K8s の版と EOL など）は [動向と数字](/cloudnative-notes/trends/) にあります。
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **メッシュの新規導入は、サイドカーなし（ambient 等）が主流になる** <span class="badge badge-4">予想</span> | ambient の中核が Stable で、サイドカーの運用負荷が早見表でも主なコストに挙がる | マルチクラスタ（Beta）の要件が先に来る場合は当面サイドカー併用 |
+| **パターンの選定基準（モジュラーモノリスから始める等）は変わらない** <span class="badge badge-4">予想</span> | 基盤の進化は運用コストを下げるが、分散システムの複雑さそのものは変えない | — |
+
+:::note[事実と予想の区別]
+「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
+:::
+
 ## 限界
 
 - 本表は一般的な設計知見に基づく**見立て**で、組織規模・規制・既存資産によって結論は変わります。

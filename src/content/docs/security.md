@@ -2,7 +2,7 @@
 title: "セキュリティパターン"
 ---
 
-クラウドネイティブのセキュリティを、**多層防御**の観点でパターン別に整理します。プロジェクトの成熟度は [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)（確認日 2026-12-30）の記載です。
+クラウドネイティブのセキュリティを、**多層防御**の観点でパターン別に整理します。プロジェクトの成熟度は [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)（確認日 2026-12-31）の記載です。
 
 :::note[バッジ]
 成熟度の記載は <span class="badge badge-1">一次</span>。パターンの「使う／避ける」は一般的な設計知見に基づく**見立て**です。
@@ -71,6 +71,38 @@ title: "セキュリティパターン"
 3. **供給網**: 署名・SBOM → 検証の強制
 4. **実行時**: 検知（Falco）と対応手順
 5. **高度**: ワークロード ID、機密コンピューティング
+
+## 最近の動き（事実）
+
+| 時期 | 内容 | 確度 |
+|---|---|---|
+| 2024-03-20 | Sigstore が OpenSSF の Graduated | <span class="badge badge-1">一次</span> |
+| 2025-10-10 | Sigstore の Rekor v2 が GA | <span class="badge badge-1">一次</span> |
+| 2026-03-24 | Kyverno が Graduated | <span class="badge badge-1">一次</span> |
+| 2026-04（v1.36） | MutatingAdmissionPolicy が GA。kubelet API の細かい認可も GA | <span class="badge badge-1">一次</span> |
+| 2026-08（v1.37） | マニフェスト型 Admission 制御が Beta（API サーバー起動時から適用できる）。Pod Certificates・ClusterTrustBundles が Stable | <span class="badge badge-1">一次</span> |
+| 2026-09 | OpenShell（09-26）・Agent Substrate（09-28）・gVisor（09-28）が Sandbox に受理 | <span class="badge badge-1">一次</span> |
+| 2026-10-02 | Sigstore が耐量子暗号（PQC）対応のタイムラインを前倒しと公表 | <span class="badge badge-1">一次</span> |
+| 2026-11-16 | Sigstore が公開 Rekor の一部エントリ種別のアップロードを無効化 | <span class="badge badge-1">一次</span> |
+
+## 今後の動き
+
+### 事実（公表済みの予定）
+
+- Sigstore の公開インスタンスは、当面 Rekor v1 が既定（2026-06-28 の公式ブログ）<span class="badge badge-1">一次</span>。
+- ingress-nginx は 2026年3月に退役済みで、コミュニティ版には以後のセキュリティ更新がありません <span class="badge badge-1">一次</span>（[動向と数字](/cloudnative-notes/trends/)の Gateway API の項、[配信・運用](/cloudnative-notes/operations/)）。
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **PQC への対応が、署名・証明書基盤の要件に入ってくる** <span class="badge badge-4">予想</span> | Sigstore がタイムラインを前倒し、FISC 第14版の改訂主題に PQC、K8s の v1.38 に関連の feature gate があるとの記述（要約経由で確認） | 標準化団体の移行時期が後ろ倒しになった場合 |
+| **Admission は組み込みの機能へ寄る。複雑なポリシーは Kyverno・OPA が残る** <span class="badge badge-4">予想</span> | MutatingAdmissionPolicy の GA、マニフェスト型の Beta と、標準機能が毎リリース増えている。一方 Kyverno は 2026年に Graduated | 標準機能の表現力が不足したまま止まった場合 |
+| **エージェント隔離は 2027年も仕様が流動的** <span class="badge badge-4">予想</span> | 関連プロジェクトがすべて Sandbox（受理は 2026-09）で、実績が浅い | 複数のプロジェクトが Incubating に進んだ場合 |
+
+:::note[事実と予想の区別]
+「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
+:::
 
 ## 限界
 

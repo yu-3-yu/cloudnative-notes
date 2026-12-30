@@ -23,6 +23,8 @@ export default defineConfig({
           items: [
             { label: '動向と数字', slug: 'trends' },
             { label: 'CNCF プロジェクト一覧', slug: 'cncf-projects' },
+            { label: 'CNCF 全プロジェクト一覧', slug: 'cncf-all' },
+            { label: 'Wasm と eBPF', slug: 'wasm-ebpf' },
           ],
         },
         {
@@ -33,7 +35,11 @@ export default defineConfig({
             { label: 'データ基盤', slug: 'data' },
             { label: 'AI 基盤', slug: 'ai' },
             { label: '配信・運用', slug: 'operations' },
-            { label: 'Wasm と eBPF', slug: 'wasm-ebpf' },
+          ],
+        },
+        {
+          label: '横断テーマ',
+          items: [
             { label: '規制・コンプライアンスの整理', slug: 'regulation' },
           ],
         },

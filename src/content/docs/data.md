@@ -2,7 +2,7 @@
 title: "データ基盤パターン"
 ---
 
-Kubernetes 上でデータを扱うときのパターンです。成熟度は [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)（確認日 2026-12-30）の記載です。
+Kubernetes 上でデータを扱うときのパターンです。成熟度は [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)（確認日 2026-12-31）の記載です。
 
 :::caution[基本姿勢]
 **ステートフルなデータを K8s に載せるかは、組織の運用力で決める**問題です。マネージド DB（RDS など）で足りるなら、それが最も安全な選択です。K8s に載せる理由（ポータビリティ、オンプレ、コスト、Operator による自動化）が明確なときに検討します。パターンの優劣は見立てです。
@@ -83,6 +83,34 @@ CNCF のプロジェクト一覧にはありませんが、データ基盤では
 - **レイクハウス**: 複数のエンジン（Spark・Flink・Trino）から同じテーブルを読む要件があるとき、テーブル形式（Iceberg・Delta 等）が論点になる。**単一エンジンで閉じるなら形式の選択は後でもよい。**
 - **ストリーム処理**: Kafka（保存・再生）と Flink（状態を持つ処理）は役割が違う。**単純な変換だけなら、コンシューマーの実装で足りる**場合が多い。
 - **K8s 上での運用**: いずれも Operator があるが、**状態（チェックポイント・オフセット・テーブルのメタデータ）の復旧手順を先に決める**。Operator の更新で再起動が走るものがある（CloudNativePG 1.31 の更新はローリング更新を伴う）。
+
+## 最近の動き（事実）
+
+| 時期 | 内容 | 確度 |
+|---|---|---|
+| 2025-01 | CloudNativePG が Sandbox に受理 | <span class="badge badge-1">一次</span> |
+| 2026-03 | Velero が Sandbox に受理（03-11、Broadcom が寄贈） | <span class="badge badge-1">一次</span> |
+| 2026-04（v1.36） | VolumeGroupSnapshot が GA | <span class="badge badge-1">一次</span> |
+| 2026-10〜12 | Kafka 4.4.0（10-22）、Spark 4.3.0（10-30）、Spark Kubernetes Operator 1.1.0、Delta Lake 4.5.0、pgvector 1.0.0（タグ、12-08）、Milvus 3.0.8（12-16） | <span class="badge badge-1">一次</span> |
+| 2026-11-02 | NATS が Graduated（Incubating 受理 2018-03-15） | <span class="badge badge-1">一次</span> |
+| 2026-11-10 | CloudNativePG が Incubating へ。2026-12-10 に 1.31.0（PostgreSQL 19 対応） | <span class="badge badge-1">一次</span> |
+
+## 今後の動き
+
+### 事実（公表済みの予定）
+
+公式ページで、このページの領域に関する**将来の日付つきの予定は確認できていません**。
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **CloudNativePG の Graduated は早くても数年先** <span class="badge badge-4">予想</span> | Incubating への昇格は 2026-11。KubeVirt は Incubating（2022-04）から Graduated（2026-11）まで 4 年半、NATS は 8 年超かかった（2 例の観察） | 採用・ガバナンスの要件を早く満たした場合 |
+| **PostgreSQL 向け Operator とベクトル検索の拡張（pgvector）が「まず既存 DB で」の選択肢になる** <span class="badge badge-4">予想</span> | pgvector が 1.0.0 に到達し、CloudNativePG が PostgreSQL 19 に追従している | 専用ベクトル DB の機能差が大きいまま広がった場合 |
+
+:::note[事実と予想の区別]
+「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
+:::
 
 ## 限界
 

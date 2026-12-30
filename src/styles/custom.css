@@ -5,6 +5,8 @@
 [data-theme="dark"] .badge-1 { background: #1f3a25; color: #8fd19e; }
 [data-theme="dark"] .badge-2 { background: #3d3418; color: #e8c964; }
 [data-theme="dark"] .badge-3 { background: #3f1f1f; color: #f0a0a0; }
+.badge-4 { background: #e8e4fa; color: #4a3a96; }
+[data-theme="dark"] .badge-4 { background: #2c2748; color: #b9aef0; }
 .badge { white-space: nowrap; }
 
 /* 図（ライト用・ダーク用の SVG をテーマの切り替えに連動して表示） */

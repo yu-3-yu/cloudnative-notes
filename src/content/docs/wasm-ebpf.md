@@ -52,6 +52,21 @@ title: "Wasm と eBPF"
 - **避ける**: カーネル版とノード OS をクラスタ間でそろえられない（機能差で挙動がばらつく）。
 - **注意**: eBPF はカーネルに近い特権的な技術です。**どのプロジェクトに特権を渡すか**を、他の特権コンテナと同じ基準で審査します。
 
+## 今後の動き
+
+### 事実（公表済みの予定）
+
+- WASI 1.0 は**まだ定義されていません**（0.x のまま）<span class="badge badge-1">一次</span>。
+- Docker Desktop の Wasm 機能は「今後のリリースで削除される」と明記 <span class="badge badge-1">一次</span>。
+- Cilium 1.21 は pre-release（v1.21.0-pre.5、12-03）<span class="badge badge-1">一次</span>。
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **サーバー側 Wasm は当面、限定用途（プラグイン・エッジ・小さな関数）にとどまる** <span class="badge badge-4">予想</span> | Docker が機能を非推奨にし、SpinKube は Sandbox、CNCF で Incubating は wasmCloud のみ（昇格まで 3 年以上かかった） | 大手のマネージドサービスが標準で採用した場合 |
+| **eBPF は「製品の内部技術」として広がり、直接書く機会は増えない** <span class="badge badge-4">予想</span> | Cilium が Graduated、Falco の既定ドライバーが modern eBPF で、利用者は製品を通して使う | eBPF を直接扱う運用の需要が出た場合 |
+
 ## 限界
 
 - CNCF に eBPF の公式ホワイトペーパーは見つかりませんでした（TAG Runtime のページを確認）<span class="badge badge-3">未確認</span>。

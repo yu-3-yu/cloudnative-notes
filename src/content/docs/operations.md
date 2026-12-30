@@ -2,7 +2,7 @@
 title: "配信・運用パターン"
 ---
 
-デプロイ、可観測性、信頼性、プラットフォーム提供、コストのパターンです。成熟度は [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)（確認日 2026-12-30）の記載です。
+デプロイ、可観測性、信頼性、プラットフォーム提供、コストのパターンです。成熟度は [CNCF プロジェクト一覧](/cloudnative-notes/cncf-projects/)（確認日 2026-12-31）の記載です。
 
 ## 早見表
 
@@ -58,6 +58,44 @@ title: "配信・運用パターン"
 4. **ガバナンス**: 予算超過アラート、不要リソースの自動削除
 
 最適化から始めると、配賦先が曖昧で成果が測れません。
+
+## 最近の動き（事実）
+
+| 時期 | 内容 | 確度 |
+|---|---|---|
+| 2025-11-11 | ingress-nginx の退役を告知。2026-01-29 に Kubernetes Steering・Security Response 委員会が継続利用の危険を警告する声明 | <span class="badge badge-1">一次</span>（[退役告知](https://kubernetes.io/blog/2025/11/11/ingress-nginx-retirement/)、[声明](https://www.kubernetes.io/blog/2026/01/29/ingress-nginx-statement/)） |
+| 2026-03 | **ingress-nginx が退役**。以後リリース・バグ修正・セキュリティ更新なし。ingress2gateway 1.0 を 2026-03-20 に公開（最新 v1.2.0 は ingress-nginx のアノテーション対応を含む） | <span class="badge badge-1">一次</span> |
+| 2026-03-13 | Tekton が Incubating として受理 | <span class="badge badge-1">一次</span> |
+| 2026-05-21 | **OpenTelemetry が Graduated**。CNCF 内で Kubernetes に次ぐ活発さ（velocity 2位）と発表 | <span class="badge badge-1">一次</span>（[発表](https://www.cncf.io/announcements/2026/05/21/cloud-native-computing-foundation-announces-opentelemetrys-graduation/)） |
+| 2026-08 | Cloud Native Buildpacks が Graduated（発表 08-11）。Gateway API v1.6 で TCPRoute・UDPRoute が Standard へ（08-03） | <span class="badge badge-1">一次</span> |
+| 2026-09-07 | Karmada が Graduated | <span class="badge badge-1">一次</span> |
+| 2026-10〜12 | Gateway API v1.7.0（10-29）、v1.7.1（12-18）。Argo CD v3.6.7（12-15、v3.7.0-rc1 あり）、Prometheus 3.17.0（12-10） | <span class="badge badge-1">一次</span> |
+| 2026-11-10 | KubeVirt が Graduated。Open Cluster Management・k8gb・Meshery が Incubating へ | <span class="badge badge-1">一次</span> |
+
+### ネットワーク入口: Ingress から Gateway API へ
+
+- 後継は **Gateway API**。ただし**ドロップイン置換ではなく**、`nginx.ingress.kubernetes.io` アノテーションの大半は新コントローラーで動かない。**移行は実作業になる**。公式の移行ガイド（[Migrating from Ingress](https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress/)、[ingress-nginx 利用者向け](https://gateway-api.sigs.k8s.io/guides/getting-started/migrating-from-ingress-nginx/)）と、移行前の注意点の解説（[Before You Migrate](https://kubernetes.io/blog/2026/02/27/ingress-nginx-before-you-migrate/)）がある。
+- 注意: これは**コミュニティ版 ingress-nginx** の話で、F5/NGINX の商用・OSS 製品とは別物。
+
+## 今後の動き
+
+### 事実（公表済みの予定）
+
+- kube-proxy の `ipvs` モードは **v1.40 で既定無効、v1.43 で削除予定**。使っている環境は移行計画が必要 <span class="badge badge-1">一次</span>。
+- Kubernetes 1.35 は 2027-02-28、1.36 は 2027-06-28 が EOL <span class="badge badge-1">一次</span>。
+- KubeCon + CloudNativeCon: 欧州 2027-03-15〜18（バルセロナ）、日本 2027-08-25〜26（横浜）、北米 2027-11-08〜11 <span class="badge badge-1">一次</span>。
+
+### 予想（過去の傾向からの見立て）
+
+| 予想 | 根拠 | 外れる条件 |
+|---|---|---|
+| **Gateway API の次のマイナーは 2027年1月下旬〜春ごろ** <span class="badge badge-4">予想</span> | v1.6.0（2026-08-03）から v1.7.0（2026-10-29）まで 87 日。同じ間隔なら 2027-01-24 前後（2 点だけの間隔） | プロジェクトのリリース計画が示された場合 |
+| **新規の入口は Gateway API が既定になる** <span class="badge badge-4">予想</span> | ingress-nginx の退役、公式の移行ガイドと ingress2gateway の整備、TCPRoute・UDPRoute の Standard 入り | Ingress を前提にした製品の延命が続く場合 |
+| **OpenTelemetry は「計装の標準」から「AI・コスト観測の標準」へ範囲が広がる** <span class="badge badge-4">予想</span> | Graduated の発表で velocity 2位、GenAI 規約が別リポジトリで独立（v0.1.0） | GenAI 規約が安定しないまま停滞した場合 |
+
+:::note[事実と予想の区別]
+「事実」は公式ページで確認できたことです。<span class="badge badge-4">予想</span> は過去の傾向からの本サイトの見立てで、**根拠と外れる条件**を併記します。
+:::
 
 ## 限界
 
