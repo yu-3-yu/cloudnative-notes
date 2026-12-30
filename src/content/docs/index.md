@@ -14,7 +14,7 @@ title: "クラウドネイティブ ノート"
 | [AI 基盤](/cloudnative-notes/ai/) | 推論サービング、GPU スケジューリング、バッチ学習、エージェント基盤 |
 | [配信・運用](/cloudnative-notes/operations/) | GitOps、プラットフォームエンジニアリング、可観測性、信頼性、FinOps |
 | [Wasm と eBPF](/cloudnative-notes/wasm-ebpf/) | Wasm（wasmCloud・SpinKube・WASI）と eBPF（Cilium・Falco）の現在地と判断 |
-| [金融向け規制の整理](/cloudnative-notes/regulation/) | FISC 第14版・PCI DSS・個人情報保護法の確認結果と、論点とパターンの対応表 |
+| [規制・コンプライアンスの整理](/cloudnative-notes/regulation/) | 個人情報保護法・PCI DSS の確認結果、業界基準の例（FISC）、論点とパターンの対応表 |
 
 :::note[確度バッジ]
 <span class="badge badge-1">一次</span> 公式発表・公式ページで確認　<span class="badge badge-2">二次</span> 報道・第三者で確認　<span class="badge badge-3">未確認</span> 公式情報では確認できていない

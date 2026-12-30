@@ -34,7 +34,7 @@ export default defineConfig({
             { label: 'AI 基盤', slug: 'ai' },
             { label: '配信・運用', slug: 'operations' },
             { label: 'Wasm と eBPF', slug: 'wasm-ebpf' },
-            { label: '金融向け規制の整理', slug: 'regulation' },
+            { label: '規制・コンプライアンスの整理', slug: 'regulation' },
           ],
         },
       ],

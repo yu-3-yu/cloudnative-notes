@@ -37,7 +37,7 @@ title: "セキュリティパターン"
 
 <figure class="diagram"><a class="dia-light" href="/cloudnative-notes/diagrams/sec-supplychain.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-supplychain.svg" alt="供給網の検証を Admission で強制する流れ" /></a><a class="dia-dark" href="/cloudnative-notes/diagrams/sec-supplychain-dark.svg" target="_blank" rel="noopener" title="クリックで拡大"><img src="/cloudnative-notes/diagrams/sec-supplychain-dark.svg" alt="供給網の検証を Admission で強制する流れ" /></a></figure>
 
-- **使う**: 規制業界、外部イメージを取り込む組織。
+- **使う**: 監査や規制対応で出所の説明が求められる組織、外部イメージを取り込む組織。
 - **注意**: 例外（緊急対応）の手順と監査記録を先に決める。
 
 ### 2. ワークロード ID とゼロトラスト
@@ -74,6 +74,6 @@ title: "セキュリティパターン"
 
 ## 限界
 
-- 規制要件（FISC・PCI DSS など）への適合は本ページでは扱いません。論点とパターンの対応は [金融向け規制の整理](/cloudnative-notes/regulation/) を参照してください。
+- 規制要件（個人情報保護法・PCI DSS・業界基準など）への適合は本ページでは扱いません。論点とパターンの対応は [規制・コンプライアンスの整理](/cloudnative-notes/regulation/) を参照してください。
 - **Sigstore は OpenSSF の Graduated**（2024-03-20）、**SLSA は OpenSSF の仕様で、v1.0 が 2023-04-19 公開、現行ページは v1.2** <span class="badge badge-1">一次</span>。いずれも CNCF 外ですが、署名・来歴の中核として併用されます。
 - **Trivy は Aqua Security のオープンソース**（CNCF プロジェクトではない）。Harbor の既定スキャナーです <span class="badge badge-2">二次</span>。
