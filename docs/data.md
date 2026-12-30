@@ -33,7 +33,7 @@ flowchart TD
 | **分散ストレージ（Ceph 等）** | オンプレで永続ボリュームを提供 | マネージドの CSI で足りる | Rook（Graduated）、Longhorn（Incubating）、CubeFS（Graduated） |
 | **データセット・キャッシュ層** | AI の学習データなどのデータ局所性を上げる | 小規模データ | Fluid（Incubating） |
 | **イメージ・成果物の配布最適化** | 大規模クラスタでイメージ/ファイル配布を P2P で高速化 | 小規模 | Dragonfly（Graduated） |
-| **バックアップ / ボリュームスナップショット** | 論理障害・誤削除への備え | スナップショットだけで十分と考える | VolumeGroupSnapshot（v1.36 GA）。Velero は成熟度未確認 |
+| **バックアップ / ボリュームスナップショット** | 論理障害・誤削除への備え | スナップショットだけで十分と考える | VolumeGroupSnapshot（v1.36 GA）、Velero（Sandbox、2026-03-11 受理） |
 | **マルチクラスタ DR** | リージョン障害への備え | RPO/RTO が緩い | Karmada（Graduated）、k8gb（Incubating, DNS ベースの GSLB） |
 
 ## パターン詳細

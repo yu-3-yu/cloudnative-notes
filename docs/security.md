@@ -41,7 +41,7 @@ flowchart TB
 | **ID・認可基盤** | SSO、きめ細かな認可（ReBAC）を集約 | 認可を各サービスにハードコード | Keycloak（Incubating）、OpenFGA（Incubating） |
 | **証明書自動化** | 証明書の発行・更新を自動化 | 手動更新（期限切れ事故） | cert-manager（Graduated） |
 | **機密コンピューティング** | 使用中データの保護（規制、マルチパーティ） | 性能・運用複雑性に見合う要件がない | Confidential Containers（Incubating） |
-| **サンドボックス実行** | 信頼できないコード・AI エージェントを隔離 | 通常の社内アプリ | gVisor（CNCF への貢献が発表された、段階は未確認）、Agent Substrate・OpenShell（Sandbox） |
+| **サンドボックス実行** | 信頼できないコード・AI エージェントを隔離 | 通常の社内アプリ | gVisor・Agent Substrate・OpenShell（いずれも Sandbox） |
 | **クラウドリソースのガバナンス** | クラウド全体のポリシー適用・自動修復 | K8s 内だけで足りる | Cloud Custodian（Incubating） |
 
 ## パターン詳細
@@ -118,4 +118,5 @@ flowchart LR
 ## 限界
 
 - 規制要件（FISC・PCI DSS など）への適合は本ページでは扱いません。
-- Sigstore・SLSA・Trivy は CNCF 公式の一覧で位置づけを確認できていません <span class="badge badge-3">未確認</span>。
+- **Sigstore は OpenSSF の Graduated**（2024-03-20）、**SLSA は OpenSSF の仕様で v1.0 が 2023-04-19 公開** <span class="badge badge-1">一次</span>。いずれも CNCF 外ですが、署名・来歴の中核として併用されます。SLSA の最新版は未確認 <span class="badge badge-3">未確認</span>。
+- **Trivy は Aqua Security のオープンソース**（CNCF プロジェクトではない）。Harbor の既定スキャナーです <span class="badge badge-2">二次</span>。

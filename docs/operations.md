@@ -81,5 +81,6 @@ flowchart TD
 
 ## 限界
 
-- Karpenter・Flagger・Trivy は CNCF 公式一覧で位置づけを確認していません <span class="badge badge-3">未確認</span>。
+- **Karpenter** は SIG Autoscaling 側のプロジェクト、**Trivy** は Aqua Security のオープンソースで、どちらも CNCF 個別プロジェクトではありません <span class="badge badge-2">二次</span>。
+- **Flagger** と Flux の関係は確認できていません <span class="badge badge-3">未確認</span>。
 - ツール選定は組織の既存資産で結論が変わります。

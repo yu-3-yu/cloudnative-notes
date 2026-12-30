@@ -105,7 +105,7 @@ flowchart TB
 ### 9. プラットフォームエンジニアリング・GitOps・コスト
 
 - **Backstage・OpenCost・Operator Framework・KubeVela・Tekton は Incubating**、**Argo・Flux・Crossplane・KEDA・Knative・Dapr は Graduated** <span class="badge badge-1">一次</span>。
-- Karpenter・Trivy は CNCF 一覧に載っておらず、本ページでは位置づけを確認していません <span class="badge badge-3">未確認</span>。
+- Karpenter は Kubernetes SIG Autoscaling 側、Trivy は Aqua Security のオープンソースで、CNCF 個別プロジェクトではありません <span class="badge badge-2">二次</span>。
 - 詳細は [配信・運用](operations.md)。
 
 ### 10. 日本企業の実務への含意（見立て）
