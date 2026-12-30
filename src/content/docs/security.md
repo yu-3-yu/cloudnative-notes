@@ -74,6 +74,6 @@ title: "セキュリティパターン"
 
 ## 限界
 
-- 規制要件（FISC・PCI DSS など）への適合は本ページでは扱いません。
+- 規制要件（FISC・PCI DSS など）への適合は本ページでは扱いません。論点とパターンの対応は [金融向け規制の整理](/cloudnative-notes/regulation/) を参照してください。
 - **Sigstore は OpenSSF の Graduated**（2024-03-20）、**SLSA は OpenSSF の仕様で、v1.0 が 2023-04-19 公開、現行ページは v1.2** <span class="badge badge-1">一次</span>。いずれも CNCF 外ですが、署名・来歴の中核として併用されます。
 - **Trivy は Aqua Security のオープンソース**（CNCF プロジェクトではない）。Harbor の既定スキャナーです <span class="badge badge-2">二次</span>。

@@ -62,7 +62,30 @@ Kubernetes 上でデータを扱うときのパターンです。成熟度は [C
 - **使う**: データ利用者が多く、中央チームがボトルネックになっている大組織。
 - **避ける**: 小規模組織（ガバナンスの負担が先に来る）。
 
+## CNCF の外にあるデータ基盤（確認日 2026-12-31）
+
+CNCF のプロジェクト一覧にはありませんが、データ基盤では中心になる技術です。ガバナンス（どの財団か）が公式ページで確認できたものだけ記載します。
+
+| 領域 | 技術 | 現行版 | 位置づけ・K8s での運用 |
+|---|---|---|---|
+| ストリーム処理 | **Apache Flink** | 2.4.0 | Flink Kubernetes Operator の最新安定版は 1.16 <span class="badge badge-1">一次</span>（[Flink](https://flink.apache.org/downloads/)） |
+| バッチ処理 | **Apache Spark** | 4.3.0（2026-10-30） | **Spark Kubernetes Operator 1.1.0**（Spark のサブプロジェクト、K8s 1.35〜1.37 対応）<span class="badge badge-1">一次</span>（[Spark](https://spark.apache.org/downloads.html)） |
+| メッセージング | **Apache Kafka** | 4.4.0（2026-10-22） | **4.0 以降は KRaft 専用**（ZooKeeper モード削除）。K8s では Strimzi（CNCF Incubating、最新 1.4.0）で運用 <span class="badge badge-1">一次</span>（[Kafka](https://kafka.apache.org/community/downloads/)） |
+| レイクハウス（テーブル形式） | **Apache Iceberg** | 1.12.0 | |
+| | **Delta Lake** | 4.5.0（Spark 4.3 対応、Spark 4.0 のサポートを終了） | |
+| | Apache Hudi 1.2.1、Apache Paimon 2.1.1 | | 各プロジェクトが ASF の成果物と記載 <span class="badge badge-1">一次</span>（[Iceberg](https://iceberg.apache.org/releases/)、[Delta](https://github.com/delta-io/delta/releases)） |
+| SQL エンジン | **Trino** | 484 | **Trino Software Foundation** の支援（ASF・LF・CNCF のいずれでもない）<span class="badge badge-1">一次</span>（[Trino](https://trino.io/download.html)） |
+| ベクトル DB | **Milvus**（v3.0.8、2026-12-16）、**Qdrant**（v1.21.0）、**Weaviate**（v1.41.3）、**pgvector**（v1.0.0、2026-12-08） | | いずれも **CNCF の Graduated/Incubating/Sandbox の一覧にはない**<span class="badge badge-1">一次</span>（各 GitHub のリリースページ、[CNCF](https://www.cncf.io/projects/)） |
+
+### 選び方の目安（見立て）
+
+- **ベクトル検索の最初の一手は、既存の PostgreSQL に pgvector を足せるか**を検討する。専用 DB を増やすと、バックアップ・認可・監査の対象が増える。規模（件数・更新頻度・遅延要件）が専用 DB を正当化してから分ける。
+- **レイクハウス**: 複数のエンジン（Spark・Flink・Trino）から同じテーブルを読む要件があるとき、テーブル形式（Iceberg・Delta 等）が論点になる。**単一エンジンで閉じるなら形式の選択は後でもよい。**
+- **ストリーム処理**: Kafka（保存・再生）と Flink（状態を持つ処理）は役割が違う。**単純な変換だけなら、コンシューマーの実装で足りる**場合が多い。
+- **K8s 上での運用**: いずれも Operator があるが、**状態（チェックポイント・オフセット・テーブルのメタデータ）の復旧手順を先に決める**。Operator の更新で再起動が走るものがある（CloudNativePG 1.31 の更新はローリング更新を伴う）。
+
 ## 限界
 
-- ベクトルデータベース、レイクハウス、ストリーム処理エンジン（Flink 等）は CNCF の一覧に載っていないため、本ページでは詳述していません。
+- 上の外部技術は、**財団内の成熟度（ASF のトップレベルか等）が公式ページで確認できなかったものがあります**。ガバナンスの記載は、ページに書かれていたものに限ります。
+- Flink 2.4.0・Iceberg 1.12.0 などの公開日は、ページ本文で確認できなかったため記載していません。
 - 性能・容量の数値は扱いません。

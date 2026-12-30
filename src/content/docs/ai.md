@@ -22,7 +22,7 @@ AI の学習・推論・エージェントを Kubernetes 上で動かすパタ�
 | **分散推論（Prefill/Decode 分離・キャッシュ考慮）** | 大規模 LLM を高スループットで提供 | 小規模モデル 1〜2 台 | llm-d（Sandbox。v1.0 は 2026-10-20、v1.1.0 は 12-07） |
 | **GPU のスケジューリング** | 異種 GPU/NPU を宣言的に割り当て | GPU が少数で固定 | DRA（K8s で GA）、HAMi（Incubating） |
 | **GPU 共有** | 小さいモデルで GPU を分け合い利用率を上げる | 性能分離が厳密に必要 | HAMi（Incubating）、DRA の分割可能デバイス・消費可能容量（v1.38 で Stable）。MIG などはベンダー機能 |
-| **バッチ / ギャング・スケジューリング** | 分散学習を全 Pod 同時に起動 | 単発の小ジョブ | Volcano（Incubating）、Kueue（Kubernetes SIG Apps のサブプロジェクト。WG Batch で開発）、Kubernetes の Workload API・PodGroup（v1.36 で alpha、v1.37 で Beta へ。v1.38 の Job `spec.scheduling` 経由も既定は無効） |
+| **バッチ / ギャング・スケジューリング** | 分散学習を全 Pod 同時に起動 | 単発の小ジョブ | Volcano（Incubating）、Kueue（Kubernetes SIG Apps のサブプロジェクト。WG Batch で開発）、Kubernetes の Workload API・PodGroup（v1.36 で alpha、v1.37 で Beta。v1.38 でも Beta で**既定は無効**、GA は v1.39 が目標） |
 | **ML パイプライン** | データ処理→学習→調整→提供を再現可能に | 実験段階 | Kubeflow（Graduated） |
 | **分散コンピューティング** | Ray で学習・推論を分散 | Ray を使わない | KubeRay（Sandbox、2026-09-28 受理） |
 | **データ局所性・キャッシュ** | 学習データの読み込みを高速化 | データが小さい | Fluid（Incubating） |

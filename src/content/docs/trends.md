@@ -54,11 +54,11 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 | 版 | Stable 昇格の例 | Beta・Alpha の注目点 |
 |---|---|---|
 | 1.36 | VolumeGroupSnapshot、**MutatingAdmissionPolicy**、kubelet API の細かい認可 | ワークロード対応スケジューリング（Workload API・PodGroup API）が alpha |
-| 1.37（67 件: Stable 16 / Beta 23 / Alpha 27） | DRA の拡張（デバイス taint/toleration、extended resource の DRA 対応、NUMA 属性など）、Pod Certificates、ClusterTrustBundles | **マニフェスト型 Admission 制御が Beta**、ワークロード対応スケジューリング（ギャング・スケジューリング等）が Beta へ、CompositePodGroup（alpha） |
-| 1.38（69 件: Stable 12 / Beta 28 / Alpha 29） | **Pod レベルリソースとインプレース再サイズ**、DRA の分割可能デバイス・消費可能容量・バインディング条件 | Job の `spec.scheduling` 経由のワークロード対応スケジューリングが Beta（既定は無効）、Deployment 対応は alpha |
+| 1.37（67 件: Stable 16 / Beta 23 / Alpha 27） | DRA の拡張（デバイス taint/toleration、extended resource の DRA 対応、NUMA 属性など）、Pod Certificates、ClusterTrustBundles | **マニフェスト型 Admission 制御が Beta**、ギャング・スケジューリングとワークロード対応プリエンプションが Beta へ、KubeletInUserNamespace（rootless）が Beta |
+| 1.38（69 件: Stable 12 / Beta 28 / Alpha 29） | **Pod レベルリソースとインプレース再サイズ**、DRA の分割可能デバイス・消費可能容量・バインディング条件、kuberc | ワークロード対応スケジューリングは Beta のまま**既定は無効**（トポロジー対応・CompositePodGroup・Job 連携が Beta、Deployment 連携は alpha）。**GA は v1.39 を目標**（専用ブログの記載） |
 
 - 1.37 の廃止予告: kube-proxy `ipvs` モードは v1.40 で既定無効、v1.43 で削除予定。kube-dns は v1.40 以降パッケージ未提供の見込み。**ipvs を使っている環境は移行計画が必要**です <span class="badge badge-1">一次</span>（[v1.37 リリースブログ](https://kubernetes.io/blog/2026/08/26/kubernetes-v1-37-release/)）。
-- 1.38 の削除: `metrics.k8s.io/v1alpha1`・`apidiscovery.k8s.io/v2beta1`。`DynamicResourceAllocation` などいくつかの feature gate も削除（機能は残る）<span class="badge badge-2">二次</span>（v1.38 の記述は要約経由で確認。導入前は公式ブログの本文で確認）。
+- 1.38 の削除: `metrics.k8s.io/v1alpha1`・`apidiscovery.k8s.io/v2beta1`。`DynamicResourceAllocation` などいくつかの feature gate も削除（機能は残る）<span class="badge badge-2">二次</span>。**v1.38 のブログ本文は取得できず、要約でしか確認できていません**（版や項目は導入前に公式ブログの本文で確認してください）。
 - サポート期間内（直近3世代）に収める運用計画が必要です。マネージド K8s は提供版が遅れるため、**利用中のサービスがどの版まで対応しているか**も確認します。
 
 ### 2. AI ワークロードの K8s 化
@@ -86,6 +86,8 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 
 - **Istio ambient mode は v1.24 で GA**（2024-11）。ztunnel・waypoint・API が Stable <span class="badge badge-1">一次</span>（[Istio 公式](https://istio.io/latest/blog/2024/ambient-reaches-ga/)）。サイドカー無しで mTLS を提供。
 - **Cilium・Istio・Linkerd・Envoy はいずれも Graduated** <span class="badge badge-1">一次</span>（[CNCF プロジェクト](https://www.cncf.io/projects/)）。
+- Istio の機能成熟度表（istio.io）では、ambient の **ztunnel・waypoint の中核は Stable**、**マルチネットワークのマルチクラスタは Beta** です <span class="badge badge-1">一次</span>（[Feature Status](https://istio.io/latest/docs/releases/feature-stages/)。表は要約経由で確認）。マルチクラスタで ambient を使う場合は Beta である点に注意。
+- eBPF・Wasm の動向は [Wasm と eBPF](/cloudnative-notes/wasm-ebpf/) にまとめました。
 
 ### 5. 可観測性: OpenTelemetry が Graduated
 
@@ -122,7 +124,7 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 |---|---|---|---|
 | Kubernetes | 1.38.0 | 2026-12-16 | 上記参照 |
 | Gateway API | v1.7.1 | 12-18 | |
-| Istio | 1.32 系（1.32.2 表示） | — | パッチ日は未確認 |
+| Istio | 1.32.2 | 2026-12-17 | 1.32.0 は 2026-11-09 |
 | Cilium | 1.20.6 | 12-17 | 1.21 は pre-release |
 | Argo CD | v3.6.7 | 2026-12-15 | v3.7.0-rc1 あり |
 | Prometheus | 3.17.0 | 2026-12-10 | |
@@ -144,8 +146,11 @@ Kubernetes と CNCF 周辺の動向を、公式情報で確認できた事実を
 |---|---|---|
 | KubeCon + CloudNativeCon Europe 2027 | 2027-03-15〜18 | バルセロナ（スペイン） |
 | KubeCon + CloudNativeCon North America 2027 | 2027-11-08〜11 | ニューオーリンズ（米国） |
+| **KubeCon + CloudNativeCon Japan** | **2027-08-25〜26** | **横浜** |
+| Open Nexus China（KubeCon + CloudNativeCon を含む複合イベント） | 2027-05-12〜13 | 上海 |
+| Open Nexus India（同上） | 2027-09-09〜10 | ベンガルール |
 
-<span class="badge badge-1">一次</span> [CNCF イベント](https://www.cncf.io/events/)。日本・中国・インドの開催は CNCF のイベントページで確認できませんでした。
+<span class="badge badge-1">一次</span> [Linux Foundation イベント](https://events.linuxfoundation.org/)。日本の開催ページは日程が 2027 年で、本文の一部に 2026 年とする記述が混在しています。中国・インドは単独の KubeCon ではなく複合イベントです。CNCF のイベントページ（4 件のみ掲載）には日本・中国・インドは載っていません。
 
 ## 追う順番
 
